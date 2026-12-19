@@ -1,0 +1,19 @@
+A classic desktop on your wrist.
+
+Pebbletosh brings the feel of an early Macintosh to Pebble Time 2. Switch between crisp black-and-white System 3 and colorful Mac OS 9 styles, move a pointer with a relative touch trackpad, and work with overlapping windows. This is a native watch app: everything runs locally, without a phone or internet connection for everyday use.
+
+PAINT. WRITE. CODE. EXPLORE.
+Browse documents and folders in Finder. Write with the on-watch keyboard in Note Pad or Code Editor. Cut, copy, paste and undo across the editors. Make small paintings with multiple brush sizes, color inks and dithered grays. Keep several paintings and reopen them from your documents.
+
+Run a small subset of JavaScript directly on the watch, with syntax highlighting, classic coding palettes, text output and a simple graphics API. Try the included bouncing-ball example, or make your own.
+
+A LITTLE DESKTOP, COMPLETE WITH EXTRAS
+Calculator, a monthly Calendar, and a Clock with analog time, six world cities and three alarms are included. Choose 12- or 24-hour time, pointer speed and desktop appearance in Control Panel. The calendar displays dates; it does not store events.
+
+YOUR FILES GO WITH YOU
+The shared filesystem holds eight text files of up to 2,048 ASCII characters each, eight folders and four 96 x 64 paintings. Import and export text, JavaScript, paintings and backup files through Settings in a compatible modern Pebble mobile app. Transfers use Bluetooth; keep Pebbletosh open during transfers. Paintings use Pebbletosh's .paint format, not classic MacPaint. Clipboard and Undo are temporary.
+
+GETTING STARTED
+Swipe to move the pointer and tap to click. Double-click to open desktop items. Double-tap a title bar to maximize or restore, or move during the second touch to drag. Double-tap the bottom-right grip to toggle resizing. In Paint, tap once, then touch again and keep that second contact down to draw; lifting stops the stroke. Up/Down selects controls, Select activates them, and Back returns or closes the front window. Back on the desktop opens the app menu.
+
+Made for Pebble Time 2. Pebbletosh is an independent, native recreation inspired by classic Macintosh interfaces; it does not run original Macintosh applications and is not affiliated with Apple.

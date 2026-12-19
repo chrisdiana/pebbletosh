@@ -1,0 +1,34 @@
+# Local builds, emulator flash, device data and generated diagnostics
+/build/
+/artifacts/
+.lock-waf*
+.waf*
+__pycache__/
+*.py[cod]
+.DS_Store
+*.log
+*.core
+core
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.mobileprovision
+# Curated marketing and native store screenshots only
+/screenshots/*
+!/screenshots/emery_*.png
+!/screenshots/emery_*.gif
+!/screenshots/tour_*.png
+!/screenshots/banner.png
+!/screenshots/banner-master.png
+!/screenshots/banner-social-square.png
+# Installable bundles are GitHub Release assets, not Git history
+/releases/*
+!/releases/validation-*.json
+!/releases/RELEASE_NOTES-*.md
+!/releases/github-*.json
+!/releases/screenshots/
+/releases/screenshots/*
+!/releases/screenshots/v231-*.png

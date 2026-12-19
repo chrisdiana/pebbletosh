@@ -1,0 +1,34 @@
+{
+  "name": "pebbletosh",
+  "version": "2.3.1",
+  "author": "Chris",
+  "private": true,
+  "dependencies": {},
+  "pebble": {
+    "displayName": "Pebbletosh",
+    "uuid": "ba2f3da7-72bd-4918-88c5-c400f9df8658",
+    "sdkVersion": "3",
+    "targetPlatforms": [
+      "emery"
+    ],
+    "watchapp": {
+      "watchface": false
+    },
+    "resources": {
+      "media": [
+        {
+          "type": "bitmap",
+          "name": "LAUNCHER_ICON",
+          "file": "images/launcher.png",
+          "menuIcon": true
+        }
+      ]
+    },
+    "enableMultiJS": true,
+    "capabilities": [
+      "configurable"
+    ],
+    "usesPermissions": []
+  },
+  "license": "AGPL-3.0-only"
+}

@@ -1,0 +1,23 @@
+{
+  "path": "screenshots/emery_overview.gif",
+  "url": "https://appstore-api.repebble.com/api/assets/screenshots/2741e985674d4c54a4f19550/emery/2ca99f20-1ef8-485d-aa31-9fbd9fcf9926.gif",
+  "order": [
+    "desktop",
+    "paint",
+    "editor",
+    "clock"
+  ],
+  "durations_ms": [
+    2500,
+    2000,
+    2500,
+    2000
+  ],
+  "size": [
+    200,
+    228
+  ],
+  "sha256": "ff9518ed075171e3d34d06741b46c06b16abd80b23a920f64a9e283772d1dee0",
+  "first_frame_verified": "desktop",
+  "published_bytes_match": true
+}
