@@ -223,6 +223,7 @@
       "sha256": "ff9518ed075171e3d34d06741b46c06b16abd80b23a920f64a9e283772d1dee0",
       "first_frame_verified": "desktop",
       "published_bytes_match": true
-    }
+    },
+    "source_url": "https://github.com/chrisdiana/pebbletosh"
   }
 }

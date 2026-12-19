@@ -18,3 +18,5 @@ Commits use the account's public GitHub no-reply email address. Required upstrea
 - Local build, emulator, device and diagnostic paths are excluded from the Git index.
 
 The initial commit and complete history are scanned again before pushing.
+
+The initial commit and complete history scan completed with 0 Gitleaks findings before the first push. A separate check of every file in the exact Git index found 0 local-home paths, personal-mailbox addresses, credential URLs or private-key headers.
