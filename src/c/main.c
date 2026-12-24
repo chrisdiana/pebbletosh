@@ -153,7 +153,7 @@ static bool about_dialog,time12;
 static uint8_t mac_wallpaper;
 #include "time_format.h"
 #ifndef APP_VERSION
-#define APP_VERSION "2.3.1"
+#define APP_VERSION "2.5.0"
 #endif
 static GPoint last, start, anchor;
 static int dragging = -1,title_drag_candidate=-1;
@@ -163,6 +163,10 @@ static bool last_click_valid,paint_pen_down,paint_candidate;
 static AppTimer *tap_timer;
 static int tap_zoom_app=-1,tap_resize_app=-1,tap_title_app=-1;
 static uint32_t paint_candidate_id;
+static bool saver_active,saver_consuming;
+static AppTimer *saver_timer;
+static void saver_stop(void);
+static void saver_start(void);
 static bool paint_gesture_allowed(void),window_gesture_allowed(void);
 static void window_mode_cancel(void);
 static void tap_cancel(void){if(tap_timer)app_timer_cancel(tap_timer);tap_timer=NULL;last_click_valid=false;tap_zoom_app=tap_resize_app=tap_title_app=-1;}
@@ -935,7 +939,7 @@ static void open_graphics_example(void) {
 }
 #include "file_dialogs.inc"
 static void cancel(void);
-static void app_alarm_ring(int slot){cancel();title_drag_cancel();paint_mode_reset();window_mode_cancel();about_dialog=false;menu=-1;theme_chooser=false;keyboard=false;name_dialog=0;move_dialog=false;clock_alarm_ring(slot);}
+static void app_alarm_ring(int slot){saver_stop();saver_consuming=false;cancel();title_drag_cancel();paint_mode_reset();window_mode_cancel();about_dialog=false;menu=-1;theme_chooser=false;keyboard=false;name_dialog=0;move_dialog=false;clock_alarm_ring(slot);}
 #include "window_controls.inc"
 static bool transfer_before(void) {
   if (!documents_ready)
@@ -1306,14 +1310,14 @@ static const char*file_command_label(int cmd){static const char*labels[]={"Open 
 static bool file_command_enabled(int cmd){uint32_t id=selected_file_id();TextFile*f=file_by_id(id);switch(cmd){case FC_OPEN:return top()==0&&selection>=0;case FC_NEW:return documents_ready;case FC_SAVE:return documents_ready;case FC_SAVE_AS:return active_paint_id&&kind_count(TF_PAINT)<TF_PAINT_MAX;case FC_RENAME:case FC_MOVE:case FC_DELETE:return f!=NULL;case FC_DUPLICATE:return f&&f->kind!=TF_FOLDER&&kind_count(f->kind)<(f->kind==TF_TEXT?TF_TEXT_MAX:TF_PAINT_MAX);case FC_RESTORE:return f&&(f->flags&TF_FLAG_TRASH);case FC_PARENT:return top()==0&&folder>0;case FC_CLOSE:return count>0;case FC_CODE:return f&&f->kind==TF_TEXT;case FC_TEXT:case FC_JS:case FC_GRAPHICS:return documents_ready&&kind_count(TF_TEXT)<TF_TEXT_MAX;case FC_FOLDER:return documents_ready&&kind_count(TF_FOLDER)<TF_FOLDER_MAX;case FC_PAINT:return documents_ready&&kind_count(TF_PAINT)<TF_PAINT_MAX;default:return false;}}
 static void file_command_action(int cmd){uint32_t id=selected_file_id();switch(cmd){case FC_OPEN:open_selected();break;case FC_NEW:menu=4;focus=0;mouse=center(menu_row(4,0));break;case FC_SAVE:save_now(NULL);break;case FC_SAVE_AS:begin_filename(7,active_paint_id);break;case FC_RENAME:begin_filename(3,id);break;case FC_DUPLICATE:begin_filename(6,id);break;case FC_MOVE:begin_move(id);break;case FC_DELETE:request_delete();break;case FC_RESTORE:restore_selected_paint();break;case FC_PARENT:finder_go_parent();break;case FC_CLOSE:close_app();break;case FC_CODE:if(open_document(id,5))raise_app(5);break;case FC_GRAPHICS:open_graphics_example();break;case FC_TEXT:begin_filename(1,0);break;case FC_JS:begin_filename(2,0);break;case FC_FOLDER:begin_filename(4,0);break;case FC_PAINT:begin_filename(5,0);break;}}
 static const char *menu_label(int i) {
-  static const char *apple[] = {
+  static const char *desktop_menu[] = {
       "About Pebbletosh", "System Disk",   "Calculator",  "Note Pad",
-      "Paint",           "Control Panel", "Code Editor", "Calendar", "Clock", "Exit"};
+      "Paint",           "Control Panel", "Code Editor", "Calendar", "Clock", "Screensaver", "Exit"};
   static const char *edit_menu[] = {
       "Keyboard",      "Backspace",      "New line",        "Clear text",
       "Undo painting", "Clear painting", "Clear calculator", "Select range", "Select all", "Copy", "Cut", "Paste", "Undo"};
   if (menu == 0)
-    return i < N + 2 ? apple[i] : NULL;
+    return i >= 0 && i < N + 3 ? desktop_menu[i] : NULL;
   if(menu==1)return file_command_label(file_command_for_row(i));
   if(menu==4)return file_command_label(new_command_for_row(i));
   if (menu == 2) {
@@ -1355,10 +1359,12 @@ static void text_result(int result){
 static void menu_action(int kind, int i) {
   title_drag_cancel();paint_mode_reset();window_mode_cancel();
   if (kind == 0) {
-    if (i == 0) about_dialog=true;
+    if (i == 0){saver_stop();about_dialog=true;}
     else if (i <= N)
       raise_app(i - 1);
-    else if(flush_document()&&flush_paint())
+    else if (i == N + 1)
+      saver_start();
+    else if(i == N + 2 && flush_document()&&flush_paint())
       window_stack_pop_all(false);
   } else if(kind==1||kind==4){
     file_command_action(kind==4?new_command_for_row(i):file_command_for_row(i));
@@ -1441,30 +1447,8 @@ static bool menu_enabled(int kind, int i) {
   }
   return count > 0;
 }
-static void draw_apple_at(GContext *c,int ax,int ay) {
-  static const char *rows[] = {
-      "        XX    ", "       XXX    ", "       XX     ", "   XXX  XXX   ",
-      "  XXXXXXXXXX  ", " XXXXXXXXXXXX ", " XXXXXXXXXXX  ", "XXXXXXXXXX    ",
-      "XXXXXXXXXX    ", "XXXXXXXXXXX   ", "XXXXXXXXXXXXX ", " XXXXXXXXXXXX ",
-      " XXXXXXXXXXX  ", "  XXXXXXXXX   ", "   XXXX XXX   ", "    XX   XX   "};
-  const GColor bands[] = {GColorGreen, GColorYellow, GColorOrange,
-                          GColorRed,   GColorPurple, GColorCobaltBlue};
-  for (int y = 0; y < 16; y++)
-    for (int x = 0; x < 14; x++)
-      if (rows[y][x] == 'X') {
-        int band = y < 5    ? 0
-                   : y < 7  ? 1
-                   : y < 9  ? 2
-                   : y < 11 ? 3
-                   : y < 13 ? 4
-                            : 5;
-        graphics_context_set_stroke_color(
-            c, theme == THEME_MACOS9 ? bands[band] : GColorBlack);
-        graphics_draw_pixel(c, GPoint(ax + x, ay + y));
-      }
-  graphics_context_set_stroke_color(c, GColorBlack);
-}
-static void draw_apple(GContext*c){draw_apple_at(c,6,1);}
+#include "brand.inc"
+static void draw_brand(GContext*c){draw_brand_at(c,5,1);}
 static void draw_desktop_item(GContext *c, int i) {
 #ifndef PBL_SDK_3
  perf_desktop_items++;
@@ -1519,7 +1503,9 @@ static void draw_desktop_item(GContext *c, int i) {
   graphics_context_set_stroke_color(c, GColorBlack);
 }
 #include "wallpaper.inc"
+static void toaster_draw(GContext*);
 static void draw(Layer *l, GContext *c) {
+  if(saver_active){toaster_draw(c);return;}
   if((paint_pen_down||paint_candidate)&&!paint_gesture_allowed())paint_mode_reset();
   if(resize_latched_app>=0&&(top()!=resize_latched_app||!window_gesture_allowed()))window_mode_cancel();
   if((title_drag_candidate>=0||dragging>=0)&&(!window_gesture_allowed()||top()!=(title_drag_candidate>=0?title_drag_candidate:dragging)))title_drag_cancel();
@@ -1553,7 +1539,7 @@ static void draw(Layer *l, GContext *c) {
         GTextOverflowModeTrailingEllipsis, GTextAlignmentCenter, NULL);
     graphics_context_set_text_color(c, GColorBlack);
   }
-  draw_apple(c);
+  draw_brand(c);
   if(!desktop_covered){draw_desktop_item(c,0);draw_desktop_item(c,1);}
   for(int i=0;i<count;i++)if(!render_window_covered(frames,stack,count,i,screen))draw_app(c,stack[i]);
   if (keyboard) {
@@ -1604,6 +1590,7 @@ static void draw(Layer *l, GContext *c) {
       bool menu_icons=theme==THEME_MACOS9&&menu==0&&i>0;
       if(menu_icons){graphics_context_set_stroke_color(c,selected?GColorWhite:GColorBlack);graphics_context_set_fill_color(c,selected?GColorWhite:GColorBlack);
         if(i<=N){static const uint8_t kinds[]={FINDER_ICON_FOLDER,FINDER_ICON_CALC,FINDER_ICON_NOTES,FINDER_ICON_PAINT,FINDER_ICON_CONTROLS,FINDER_ICON_CODE,FINDER_ICON_CALENDAR,FINDER_ICON_CLOCK};finder_draw_icon(c,GPoint(row.origin.x+2,row.origin.y),kinds[i-1]);}
+        else if(i==N+1){graphics_draw_rect(c,GRect(row.origin.x+3,row.origin.y+2,14,10));graphics_draw_line(c,GPoint(row.origin.x+10,row.origin.y+12),GPoint(row.origin.x+10,row.origin.y+15));graphics_draw_line(c,GPoint(row.origin.x+6,row.origin.y+15),GPoint(row.origin.x+14,row.origin.y+15));graphics_draw_line(c,GPoint(row.origin.x+7,row.origin.y+5),GPoint(row.origin.x+13,row.origin.y+9));}
         else {graphics_draw_rect(c,GRect(row.origin.x+5,row.origin.y+3,8,12));graphics_draw_line(c,GPoint(row.origin.x+7,row.origin.y+9),GPoint(row.origin.x+16,row.origin.y+9));graphics_draw_line(c,GPoint(row.origin.x+13,row.origin.y+6),GPoint(row.origin.x+16,row.origin.y+9));graphics_draw_line(c,GPoint(row.origin.x+13,row.origin.y+12),GPoint(row.origin.x+16,row.origin.y+9));}
       }
       text(c,menu_label(i),GRect(row.origin.x+(menu_icons?23:4),row.origin.y-1,row.size.w-(menu_icons?25:6),row.size.h));
@@ -1676,7 +1663,7 @@ static void draw(Layer *l, GContext *c) {
       text(c, "Click to dismiss", GRect(20, 134, 160, 20));
   }
   if(about_dialog && clock_alarms.ringing<0){
-    panel(c,GRect(13,52,174,124),GColorWhite,theme==THEME_MACOS9);draw_apple_at(c,93,65);graphics_context_set_text_color(c,GColorBlack);
+    panel(c,GRect(13,52,174,124),GColorWhite,theme==THEME_MACOS9);draw_brand_at(c,92,65);graphics_context_set_text_color(c,GColorBlack);
     graphics_draw_text(c,"Pebbletosh",fonts_get_system_font(FONT_KEY_GOTHIC_14_BOLD),GRect(19,90,162,20),GTextOverflowModeTrailingEllipsis,GTextAlignmentCenter,NULL);
     graphics_draw_text(c,APP_VERSION,fonts_get_system_font(FONT_KEY_GOTHIC_14),GRect(19,114,162,20),GTextOverflowModeTrailingEllipsis,GTextAlignmentCenter,NULL);
     graphics_draw_text(c,"Click to dismiss",fonts_get_system_font(FONT_KEY_GOTHIC_14),GRect(19,150,162,20),GTextOverflowModeTrailingEllipsis,GTextAlignmentCenter,NULL);
@@ -1902,6 +1889,10 @@ static void paint_canvas_click(bool dbl){
  (void)dbl;if(!contact){paint_mode_reset();memcpy(undo,paint,sizeof paint);undo_valid=true;paint_at();redraw();}
 }
 
+#include "toasters.inc"
+static void saver_stop(void){if(saver_timer)app_timer_cancel(saver_timer);saver_timer=NULL;saver_active=false;redraw();}
+static void saver_tick(void*u){(void)u;saver_timer=NULL;if(!saver_active)return;toaster_step();redraw();saver_timer=app_timer_register(125,saver_tick,NULL);if(!saver_timer)saver_stop();}
+static void saver_start(void){editor_stop();cancel();title_drag_cancel();paint_mode_reset();window_mode_cancel();saver_stop();about_dialog=false;menu=-1;toaster_reset();saver_active=true;saver_timer=app_timer_register(125,saver_tick,NULL);if(!saver_timer)saver_active=false;redraw();}
 static void click(bool dbl) {
   if(resize_latched_app>=0&&!window_gesture_allowed())window_mode_cancel();
   if(resize_latched_app>=0){window_control_action(resize_latched_app,mouse,dbl);redraw();return;}
@@ -2253,6 +2244,7 @@ static void cancel(void) {
 #if defined(PBL_TOUCH)
 static void touch(const TouchEvent *e, void *u) {
   (void)u;
+  if(saver_active||saver_consuming){if(saver_active){saver_stop();cancel();saver_consuming=true;}if(e->type==TouchEvent_Liftoff)saver_consuming=false;return;}
   if (e->non_navigational || !touch_service_is_enabled()) {
     cancel();paint_mode_reset();window_mode_cancel();
     return;
@@ -2323,7 +2315,7 @@ static void touch(const TouchEvent *e, void *u) {
       bool zoom_pair=dbl&&tap_zoom_app>=0&&tap_zoom_app==top();
       tap_cancel();
       if(!zoom_pair)click(dbl);
-      if(!dbl){last_click_valid=true;click_point=mouse;tap_timer=app_timer_register(double_ms,tap_expire,NULL);paint_candidate=paint_gesture_allowed()&&inside(paint_image(),mouse);paint_candidate_id=active_paint_id;}
+      if(!dbl&&!saver_active){last_click_valid=true;click_point=mouse;tap_timer=app_timer_register(double_ms,tap_expire,NULL);paint_candidate=paint_gesture_allowed()&&inside(paint_image(),mouse);paint_candidate_id=active_paint_id;}
     }
     if(painted)paint_mode_reset();
     cancel();redraw();
@@ -2331,11 +2323,13 @@ static void touch(const TouchEvent *e, void *u) {
 }
 #endif
 static void select_click(ClickRecognizerRef r, void *u) {
+  if(saver_active){saver_stop();return;}
   (void)r;
   (void)u;
   int a=top();click(a>=0&&(inside(wg_zoom(frames[a]),mouse)||inside(wg_close(frames[a]),mouse))?false:true);
 }
 static void back(ClickRecognizerRef r, void *u) {
+  if(saver_active){saver_stop();return;}
   (void)r;
   (void)u;
   if(clock_alarms.ringing<0&&(title_drag_candidate>=0||dragging>=0||resize_latched_app>=0)){title_drag_cancel();tap_cancel();window_mode_cancel();redraw();return;}
@@ -2400,6 +2394,7 @@ static int navigation_count(void) {
   }
 }
 static void cycle(ClickRecognizerRef r, void *u) {
+  if(saver_active){saver_stop();return;}
   (void)u;
   int d = click_recognizer_get_button_id(r) == BUTTON_ID_DOWN ? 1 : -1;
   int targets = navigation_count();
@@ -2466,7 +2461,9 @@ static void unload(Window *w) {
   layer_destroy(canvas);
   canvas = NULL;
 }
+static void saver_focus(bool focused){if(!focused){saver_stop();saver_consuming=false;}}
 static void disappear(Window *w) {
+  saver_stop();saver_consuming=false;
   paint_mode_reset();window_mode_cancel();
   (void)w;
   editor_stop();
@@ -2474,6 +2471,10 @@ static void disappear(Window *w) {
   save_now(NULL);
 }
 static void init(void) {
+  saver_stop();saver_consuming=false;
+#if defined(PBL_SDK_3)
+ app_focus_service_subscribe(saver_focus);
+#endif
   editor_stop();note_changed();
   APP_LOG(APP_LOG_LEVEL_INFO, "Persistence capacity: %lu bytes",
           (unsigned long)persist_get_max_size());
@@ -2503,6 +2504,10 @@ static void init(void) {
   clock_alarms.io.ring=app_alarm_ring;
 }
 static void deinit(void) {
+#if defined(PBL_SDK_3)
+ app_focus_service_unsubscribe();
+#endif
+  saver_stop();saver_consuming=false;
   paint_mode_reset();window_mode_cancel();
   clock_extras_shutdown();
   tick_timer_service_unsubscribe();

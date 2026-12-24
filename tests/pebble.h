@@ -127,7 +127,9 @@ static inline int persist_write_data(int k, const void *p, int n) {
   lengths[k] = n;
   return n;
 }
+static int timer_fail_ms=-1;
 static inline AppTimer *app_timer_register(int ms, void (*f)(void *), void *c) {
+  if(ms==timer_fail_ms){timer_fail_ms=-1;return NULL;}
   AppTimer *t=NULL;
   for(int i=0;i<64;i++)if(!timers[i].active){t=&timers[i];break;}
   assert(t);timer_count++;
@@ -232,3 +234,7 @@ static inline GSize graphics_text_layout_get_content_size(const char *s,
 }
 
 #define GColorFromRGB(r,g,b) (192|(((uint8_t)(r)>>6)<<4)|(((uint8_t)(g)>>6)<<2)|((uint8_t)(b)>>6))
+
+#ifndef GCornersAll
+#define GCornersAll 15
+#endif

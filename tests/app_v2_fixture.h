@@ -14,6 +14,7 @@ size_t storage_capacity = 1048576;
 #include "../src/c/main.c"
 #undef main
 static void fixture_reset(bool fresh) {
+  saver_stop();saver_consuming=false;
   cancel();paint_mode_reset();
   editor_stop();
   clock_extras_shutdown();

@@ -2,9 +2,9 @@
 
 ![Pebbletosh: a classic desktop on your wrist](screenshots/banner.png)
 
-[Get Pebbletosh on the Pebble Store](https://apps.repebble.com/2741e985674d4c54a4f19550) · Release **2.3.1** for Pebble Time 2. The app download includes the complete source archive under `source/`.
-Version **2.3.1**. A standalone System 3 / Mac OS 9 inspired desktop for Pebble Time 2 (`emery`, 200 × 228), written in native C. Documents and JavaScript work offline without a ROM or original Macintosh software. The app was previously named Macintosh; the existing UUID, saved documents and backup-format identifier remain compatible.
-Version 2.3.1 fixes desktop double-taps opening System Disk and Trash. The zoom-button duplicate guard now requires an actual window target. Tests cover both themes, single taps, expired pairs and changing icon targets.
+[Get Pebbletosh on the Pebble Store](https://apps.repebble.com/2741e985674d4c54a4f19550) · Release **2.5.0** for Pebble Time 2. The app download includes the complete source archive under `source/`.
+Version **2.5.0**. A standalone System 3 / Mac OS 9 inspired desktop for Pebble Time 2 (`emery`, 200 × 228), written in native C. Documents and JavaScript work offline without a ROM or original Macintosh software. The app was previously named Macintosh; the existing UUID, saved documents and backup-format identifier remain compatible.
+Version 2.5.0 adds full-circle branding and the Screensaver menu item with original winged-toaster pixel art. The desktop tour and marketing artwork use the new mark. Documents and preferences remain compatible.
 
 ## Controls
 
@@ -62,7 +62,7 @@ Control Panel includes a persistent **Time: 12 hour / 24 hour** switch. Clock, w
 
 Alarms supports three local-time alarms with weekday toggles, enable/disable, five-minute Snooze and Dismiss. All seven days is the daily mask (`127`; Sunday is bit 0). Delivery uses the watch's native Wakeup service to launch the app when closed. Closed-app Wakeup delivery and a real five-minute Snooze recurrence were verified in the isolated Emery emulator; physical-watch alarm acceptance remains untested. Scheduling/storage errors are shown. Startup reconciles stored alarms against the watch clock/timezone. A timezone or clock change while the app is closed cannot instantly adjust an already scheduled future UTC timestamp; reopen Pebbletosh after such a change to reconcile it.
 
-**System 3 Control Panel** is a compact monochrome accessory with radios, a speed indicator, checkbox and pattern preview. **Mac OS 9 Control Panels** opens Appearance, Mouse and Date & Time categories with Back navigation. Appearance selects the desktop style and one of Teal Fine, Teal Coarse or Classic Blue wallpapers; Mouse selects pointer speed (1×/2×/3×), haptics and double-click timing (250/400/600 ms). System 3 keeps its two monochrome patterns independently. Mac OS 9 adds small app icons to the Apple menu. Preferences persist; windows start at default geometry on relaunch.
+**System 3 Control Panel** is a compact monochrome accessory with radios, a speed indicator, checkbox and pattern preview. **Mac OS 9 Control Panels** opens Appearance, Mouse and Date & Time categories with Back navigation. Appearance selects the desktop style and one of Teal Fine, Teal Coarse or Classic Blue wallpapers; Mouse selects pointer speed (1×/2×/3×), haptics and double-click timing (250/400/600 ms). System 3 keeps its two monochrome patterns independently. Mac OS 9 adds small app icons to the desktop menu. Preferences persist; windows start at default geometry on relaunch.
 
 ## Offline phone import, export and backups
 
@@ -102,7 +102,7 @@ Physical-watch touch feel, battery use and performance still need hands-on valid
 
 Window close and zoom boxes follow the desktop theme: light gray with bevels in Mac OS 9, white with black outlines in System 3.
 
-Visual references: [System 3 Control Panel](https://applemuseum.bott.org/sections/images/screenshots/system3/controlpanel.gif) and [Mac OS 9 desktop](https://guidebookgallery.org/screenshots/macos90/) ([reference screenshot](https://guidebookgallery.org/pics/gui/desktop/empty/macos90-1-1.png)). Classic Blue is a solid muted blue-purple background sampled at RGB (99, 99, 156), displayed as the nearest Pebble palette color, RGB (85, 85, 170). The wallpaper has no logos or waves; desktop file icons and Mac OS 9 Apple-menu icons remain. No wallpaper bitmap is stored. Double-tap recognition uses AppTimer windows so watch wall-clock changes cannot break tap timing.
+Visual references: [System 3 Control Panel](https://applemuseum.bott.org/sections/images/screenshots/system3/controlpanel.gif) and [Mac OS 9 desktop](https://guidebookgallery.org/screenshots/macos90/) ([reference screenshot](https://guidebookgallery.org/pics/gui/desktop/empty/macos90-1-1.png)). Classic Blue is a solid muted blue-purple background sampled at RGB (99, 99, 156), displayed as the nearest Pebble palette color, RGB (85, 85, 170). The wallpaper has no logos or waves; desktop file icons and Mac OS 9 desktop-menu icons remain. No wallpaper bitmap is stored. Double-tap recognition uses AppTimer windows so watch wall-clock changes cannot break tap timing.
 
 ## Version 2.2 optimization measurements
 
@@ -131,8 +131,16 @@ Pebbletosh is released under [GNU AGPL version 3](LICENSE). Corresponding editab
 
 ## GitHub releases
 
-[GitHub releases](https://github.com/chrisdiana/pebbletosh/releases) include an installable PBW, complete corresponding source, checksums, a store banner and a square social image. The GitHub PBW sanitizes a local SDK path from debug source-map metadata; runtime files match the store release byte for byte. See [release audit](docs/RELEASE_AUDIT.md) and [GitHub artifact record](releases/github-2.3.1.json). Build output, emulator profiles, phone/watch data and local diagnostics stay outside Git history.
+[GitHub releases](https://github.com/chrisdiana/pebbletosh/releases) include an installable PBW, complete corresponding source, checksums, a store banner and a square social image. The store and GitHub PBWs use portable debug source-map metadata and match byte for byte. See [release audit](docs/RELEASE_AUDIT.md) and [GitHub artifact record](releases/github-2.5.0.json). Build output, emulator profiles, phone/watch data and local diagnostics stay outside Git history.
 
 The [square social image](screenshots/banner-social-square.png) is 1254 × 1254. The [store banner](screenshots/banner.png) is 720 × 320.
 
 The [native store tour](screenshots/emery_overview.gif) starts on the desktop, then shows Paint, the editor and Clock.
+
+## Screensaver
+
+In either desktop style, choose **Screensaver** from the desktop menu, directly above **Exit**. Original pixel-art winged toasters with rounded chrome bodies, feathered wings and dithering drift alongside toast across a black screen. Any touch or button dismisses it; the dismissing contact is consumed. Animation runs only while visible and stops for focus loss, alarms or exit. It has no idle trigger or audio. This is an After Dark inspired homage, not a built-in System 3 feature; no original sprites are bundled.
+
+## Full-circle branding
+
+Pebbletosh uses an original full-circle mark: solid black in System 3, or six horizontal green, yellow, coral, red, purple and blue bands in Mac OS 9. The same mark appears in the desktop menu, centered About dialog, launcher and store icons. Coral uses the nearest supported watch color, RGB (255, 170, 170). The application UUID and saved data remain unchanged.

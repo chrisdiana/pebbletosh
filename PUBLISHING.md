@@ -1,6 +1,6 @@
 # Releasing Pebbletosh
 
-Published **2.3.1**: [Pebbletosh on the Pebble Store](https://apps.repebble.com/2741e985674d4c54a4f19550). The public PBW, embedded source and all store artwork are verified in `store/published.json`.
+Published **2.5.0**: [Pebbletosh on the Pebble Store](https://apps.repebble.com/2741e985674d4c54a4f19550). The public PBW, embedded source and all store artwork are verified in `store/published.json`.
 
 Pebbletosh is a native Pebble Time 2 (`emery`) watchapp in Tools & Utilities. Keep UUID `ba2f3da7-72bd-4918-88c5-c400f9df8658` for upgrades. The rename preserves files, preferences and the legacy `pebble-macintosh-backup` wire identifier.
 
@@ -8,9 +8,9 @@ Pebbletosh is a native Pebble Time 2 (`emery`) watchapp in Tools & Utilities. Ke
 
 Run `python3 tests/run_tests.py`, then `pebble build`. Capture five actual, unframed 200×228 release screens into `screenshots/emery_system3.png`, `emery_macos9.png`, `emery_paint.png`, `emery_overview.gif`, and `emery_finder.png`. The tour starts with the desktop, then Paint, the editor and Clock, using actual native captures. Capture only in the isolated release emulator, never by resetting a user's emulator or watch.
 
-Review the screens and artwork, then run `python3 tools/prepare_store.py`. It validates metadata/dimensions, copies the PBW, packages complete source and licensing, verifies that all original binary/resource entries remain unchanged, and creates `artifacts/Pebbletosh-2.3.0-store-kit.zip`. The final PBW includes corresponding source under `source/`; recipients can open the PBW as a ZIP to obtain it. See LICENSE and THIRD_PARTY_NOTICES.md.
+Review the screens and artwork, then run `python3 tools/prepare_store.py`. It validates metadata/dimensions, sanitizes SDK home-directory paths in debug source-map metadata, copies the PBW, packages complete source and licensing, verifies that all runtime binary/resource entries remain unchanged, and creates `artifacts/Pebbletosh-2.5.0-store-kit.zip`. The final PBW includes corresponding source under `source/`; recipients can open the PBW as a ZIP to obtain it. See LICENSE and THIRD_PARTY_NOTICES.md.
 
-The generated marketing artwork uses classic Macintosh-inspired pixel lettering, warm ivory, black, platinum gray and a rainbow accent. `screenshots/banner.png` is the 720×320 store banner. `screenshots/banner-social-square.png` is the 1254×1254 social image, separate from native store captures. The wide master is retained as `screenshots/banner-master.png`. Generation prompts and mechanical export settings are in `tools/marketing-prompts.json`; generated with built-in image_gen. `tools/create_store_icons.py` produces original pixel watch/desktop icons without changing the launcher or PBW.
+The generated marketing artwork uses classic Macintosh-inspired pixel lettering, warm ivory, black, platinum gray and a rainbow accent. `screenshots/banner.png` is the 720×320 store banner. `screenshots/banner-social-square.png` is the 1254×1254 social image, separate from native store captures. The wide master is retained as `screenshots/banner-master.png`. Generation prompts and mechanical export settings are in `tools/marketing-prompts.json`; generated with built-in image_gen. `tools/create_store_icons.py` produces the full-circle store icons and monochrome launcher icon; rebuild after regenerating it.
 
 ## Publishing
 
@@ -26,4 +26,4 @@ References: [Preparing a Submission](https://developer.repebble.com/guides/appst
 
 ## GitHub
 
-Public repository: <https://github.com/chrisdiana/pebbletosh>. Use a GitHub no-reply commit email. Run `python3 tools/prepare_github.py` to generate sanitized download assets without modifying the published store PBW. Audit the curated Git index and all release assets with Gitleaks before pushing. Build output, emulator profiles and diagnostic logs are ignored. The public audit record is in `docs/RELEASE_AUDIT.md`.
+Public repository: <https://github.com/chrisdiana/pebbletosh>. Use a GitHub no-reply commit email. Run `python3 tools/prepare_github.py` to generate download assets from the already-sanitized store PBW; both published PBWs must have identical checksums. Audit the curated Git index and all release assets with Gitleaks before pushing. Build output, emulator profiles and diagnostic logs are ignored. The public audit record is in `docs/RELEASE_AUDIT.md`.

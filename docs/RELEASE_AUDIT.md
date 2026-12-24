@@ -20,3 +20,13 @@ Commits use the account's public GitHub no-reply email address. Required upstrea
 The initial commit and complete history are scanned again before pushing.
 
 The initial commit and complete history scan completed with 0 Gitleaks findings before the first push. A separate check of every file in the exact Git index found 0 local-home paths, personal-mailbox addresses, credential URLs or private-key headers.
+
+## Version 2.5.0
+
+The current release includes full-circle branding, original winged-toaster artwork and refreshed native captures from the isolated emulator. The user-edited store description is retained. No original screensaver sprites are bundled.
+
+Release preparation removes local SDK home-directory paths from debug source-map metadata before producing the store PBW. Native binaries, resources and phone runtime are verified unchanged. The GitHub download uses that same prepared PBW, so both services distribute identical bytes. Complete corresponding source is embedded and supplied separately.
+
+The release snapshot, Git history and recursively expanded download archives are checked before upload; reports stay in ignored local artifacts. Public commits continue to use the GitHub no-reply address.
+
+2.5.0 checks: Gitleaks found 0 findings in the staged changes, public download assets (including nested archives), and existing Git history. The separate privacy scan checked 344 staged files and archive entries with 0 findings. The four native tour frames match their PNG captures exactly. Store image optimization can merge nearby colors in PNG screenshots; verification permits the observed small palette error while requiring the exact new circle silhouette. The animated tour and downloaded PBW must match byte for byte.

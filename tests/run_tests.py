@@ -16,7 +16,7 @@ if not shutil.which(compiler) or not shutil.which('node'):
 src = ROOT / 'src/c'
 tests = ROOT / 'tests'
 units = {
- 'render_plan':['render_plan.c'], 'paint_render':[], 'syntax_cache':['syntax.c','syntax_cache.c'], 'wallpaper':[], 'control_panel':[], 'alarms':['alarms.c'], 'calendar':['calendar.c'],
+ 'brand':[], 'toasters':[], 'render_plan':['render_plan.c'], 'paint_render':[], 'syntax_cache':['syntax.c','syntax_cache.c'], 'wallpaper':[], 'control_panel':[], 'alarms':['alarms.c'], 'calendar':['calendar.c'],
  'editor_themes':['editor_themes.c'], 'preferences':['preferences.c'],
  'runtime':['code_runtime.c','vendor/elk.c'], 'syntax':['syntax.c'],
  'text_edit':['text_edit.c'], 'world_time':['world_time.c'],
@@ -24,7 +24,7 @@ units = {
  'clock_extras':['alarms.c','world_time.c'],
  'text_fs':['text_fs.c'], 'file_transfer':['file_transfer.c','text_fs.c'],
 }
-ui = ['app','documents_ui_v2','edit_window_ui_v2','optimization_ui']
+ui = ['app','documents_ui_v2','edit_window_ui_v2','optimization_ui','saver_ui']
 with tempfile.TemporaryDirectory(prefix='macintosh-tests-') as temporary:
     for name in list(units) + ui:
         executable = str(Path(temporary) / name)

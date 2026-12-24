@@ -1,6 +1,6 @@
-Pebbletosh 2.3.1 - Corresponding Source
+Pebbletosh 2.5.0 - Corresponding Source
 
-This PBW is a ZIP archive. Extract source/pebbletosh-2.3.1-source.zip to obtain the complete source, build scripts, test sources, license and third-party notices for this version. The source ZIP contains a pebbletosh-2.3.1/ directory. Read README.md for the SDK and build instructions, and LICENSE and THIRD_PARTY_NOTICES.md for licensing and provenance.
+This PBW is a ZIP archive. Extract source/pebbletosh-2.5.0-source.zip to obtain the complete source, build scripts, test sources, license and third-party notices for this version. The source ZIP contains a pebbletosh-2.5.0/ directory. Read README.md for the SDK and build instructions, and LICENSE and THIRD_PARTY_NOTICES.md for licensing and provenance.
 
 The embedded Cesanta Elk JavaScript engine is distributed under AGPLv3. Pebbletosh's application sources are distributed under AGPLv3 as described in the included LICENSE. The Pebble SDK, watch firmware and system fonts are separately supplied, and are not included or relicensed by this release.
 

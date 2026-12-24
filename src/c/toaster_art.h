@@ -1,0 +1,35 @@
+/* Generated original pixel art. Rebuild with tools/build_toaster_art.py. */
+#pragma once
+typedef struct { uint8_t width,height; int8_t ox,oy; const uint32_t *white; const uint16_t *span; } ToasterSprite;
+static const uint32_t toaster_chrome_white[]={0x007f8000u,0x01fff000u,0x0782fe00u,0x0fc05f80u,0x0ff803e0u,0x1c5fc1d0u,0x1803e028u,0x1f41fc7cu,0x1fe83e0au,0x1fff1fdeu,0x1aff83ffu,0x1dffe1fdu,0x1afff8f9u,0x17fffff1u,0x1bffffe3u,0x1fffffd1u,0x1affff81u,0x15ffffd1u,0x1affff89u,0x1fffffd5u,0x1affff81u,0x17ffffc1u,0x1fffff82u,0x1fffffc6u,0x1fffff82u,0x17ffffc2u,0x0eaaaa82u,0x03ffffc2u,0x00eaaa84u,0x001d55d8u,0x0003e2a0u,0x00001fc0u};
+static const uint16_t toaster_chrome_span[]={271,428,585,679,741,804,835,866,897,897,928,928,928,928,928,928,928,928,928,928,928,928,897,897,897,897,865,801,706,579,421,230};
+static const ToasterSprite toaster_chrome={ 29,32,2,1,toaster_chrome_white,toaster_chrome_span };
+static const uint32_t toaster_bread_white[]={0x00007c00u,0x0001fe00u,0x0003ff80u,0x000eeef8u,0x001ffffcu,0x003aabfeu,0x00fd55fcu,0x01ea00eeu,0x07fd55ffu,0x07fa02bfu,0x07ff55feu,0x04eeaaeeu,0x05fffffeu,0x06bfffe8u,0x017fffd0u,0x00caeee0u,0x0037ff80u,0x0012ab00u,0x000dde00u,0x00022800u,0x0001d000u,0x00006000u};
+static const uint16_t toaster_bread_span[]={170,265,359,547,610,673,706,769,864,864,833,833,833,771,676,613,487,424,361,235,172,77};
+static const ToasterSprite toaster_bread={ 27,22,0,0,toaster_bread_white,toaster_bread_span };
+static const uint32_t toaster_near_0_white[]={0x003e0000u,0x007fe000u,0x007ff800u,0x0037fe00u,0x007fff80u,0x00f9ff80u,0x00feffc0u,0x007f7fe0u,0x003fbff0u,0x0037cff0u,0x007beff8u,0x007df7fcu,0x003efbfcu,0x001f7dfcu,0x0007befeu,0x0005477eu,0x000bffbeu,0x000d79dfu,0x000fbeefu,0x0007df65u,0x0001ebbbu,0x0000fdc5u,0x00003eaeu,0x000007d6u,0x000001fcu,0x00000020u};
+static const uint16_t toaster_near_0_span[]={177,333,395,425,519,551,582,581,580,580,643,674,642,610,577,577,609,640,640,608,544,512,417,321,226,37};
+static const ToasterSprite toaster_near_0={ 24,26,15,-2,toaster_near_0_white,toaster_near_0_span };
+static const uint32_t toaster_far_0_white[]={0x0000001fu,0x0000007eu,0x000000fbu,0x000001ffu,0x000003deu,0x000007ffu,0x000007feu,0x000007dcu,0x00000fbcu,0x00000dfcu,0x00000df0u,0x000007c0u};
+static const uint16_t toaster_far_0_span[]={160,193,256,288,289,352,321,290,322,322,260,166};
+static const ToasterSprite toaster_far_0={ 12,12,-3,-1,toaster_far_0_white,toaster_far_0_span };
+static const uint32_t toaster_near_1_white[]={0x00400000u,0x03fe0000u,0x03ffc000u,0x019ff800u,0x00ebffc0u,0x015c7ff8u,0x01ffeffeu,0x019ffd55u,0x00efffefu,0x003c7ff5u,0x000faaaau,0x001ffdf6u,0x001affb8u,0x000fd170u,0x0007ffc0u,0x0000fc00u};
+static const uint16_t toaster_near_1_span[]={54,305,398,459,582,707,769,800,768,704,609,641,579,516,422,202};
+static const ToasterSprite toaster_near_1={ 26,16,15,12,toaster_near_1_white,toaster_near_1_span };
+static const uint32_t toaster_far_1_white[]={0x0000000fu,0x0000007du,0x000007efu,0x00001ffdu,0x00001fecu,0x00000ffcu,0x00000778u,0x000000e0u};
+static const uint16_t toaster_far_1_span[]={128,224,352,416,354,322,259,101};
+static const ToasterSprite toaster_far_1={ 13,8,-4,6,toaster_far_1_white,toaster_far_1_span };
+static const uint32_t toaster_near_2_white[]={0x0000001fu,0x0000006fu,0x000000f5u,0x000001ebu,0x000007d5u,0x00000fbfu,0x00001e77u,0x00003fefu,0x000071deu,0x0000e7fau,0x0001c736u,0x0003bffcu,0x0007be74u,0x000e7eecu,0x000c7de8u,0x000dfbe8u,0x000e77d0u,0x000cedf0u,0x0000dbe0u,0x0000f3c0u,0x0000e1c0u};
+static const uint16_t toaster_near_2_span[]={160,224,256,288,352,384,416,448,449,481,513,514,546,578,547,547,516,516,357,326,326};
+static const ToasterSprite toaster_near_2={ 20,21,15,19,toaster_near_2_white,toaster_near_2_span };
+static const uint32_t toaster_far_2_white[]={0x00000380u,0x000003c0u,0x000003f0u,0x000003d8u,0x000001ecu,0x000001b6u,0x000001dbu,0x0000007du,0x000000fdu,0x0000006cu,0x00000064u};
+static const uint16_t toaster_far_2_span[]={103,134,196,227,226,257,288,256,256,162,162};
+static const ToasterSprite toaster_far_2={ 10,11,-1,9,toaster_far_2_white,toaster_far_2_span };
+static const uint32_t toaster_near_3_white[]={0x00fe0000u,0x00ffe000u,0x00effe00u,0x0077ffc0u,0x003efff0u,0x00ff1ff8u,0x00ffeffcu,0x00d7f576u,0x007bffabu,0x001d7ff5u,0x0007afeeu,0x0000f004u,0x0003fffcu,0x00031fd8u,0x0001eae0u,0x00007f80u};
+static const uint16_t toaster_near_3_span[]={241,365,489,550,580,675,706,737,736,672,577,450,514,483,389,263};
+static const ToasterSprite toaster_near_3={ 24,16,15,10,toaster_near_3_white,toaster_near_3_span };
+static const uint32_t toaster_far_3_white[]={0x0000001fu,0x000001ffu,0x000003efu,0x000007ffu,0x00000ffeu,0x00000430u,0x000003e8u,0x000000f0u};
+static const uint16_t toaster_far_3_span[]={160,288,320,352,353,228,227,132};
+static const ToasterSprite toaster_far_3={ 12,8,-3,5,toaster_far_3_white,toaster_far_3_span };
+static const ToasterSprite *const toaster_near[]={&toaster_near_0,&toaster_near_1,&toaster_near_2,&toaster_near_3};
+static const ToasterSprite *const toaster_far[]={&toaster_far_0,&toaster_far_1,&toaster_far_2,&toaster_far_3};

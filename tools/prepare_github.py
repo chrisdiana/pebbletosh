@@ -12,7 +12,7 @@ def sanitize(value):
  return value
 
 def main():
- meta=json.loads((ROOT/'package.json').read_text());v=meta['version'];original=ROOT/f'releases/pebbletosh-{v}.pbw';out=ROOT/'artifacts/github';out.mkdir(parents=True,exist_ok=True);target=out/original.name;changed=[]
+ meta=json.loads((ROOT/'package.json').read_text());v=meta['version'];original=ROOT/f'releases/pebbletosh-{v}.pbw';out=ROOT/'artifacts/github'/v;out.mkdir(parents=True,exist_ok=True);target=out/original.name;changed=[]
  with zipfile.ZipFile(original) as source,zipfile.ZipFile(target,'w') as dest:
   for info in source.infolist():
    payload=source.read(info.filename);updated=payload
@@ -25,9 +25,10 @@ def main():
   assert all(a.read(n)==b.read(n) for n in a.namelist() if n not in changed)
   assert not any('/Users/' in b.read(n).decode('utf-8',errors='ignore') for n in b.namelist())
  assert all(n.endswith('.map') for n in changed)
+ if not changed:shutil.copy2(original,target)
  source_zip=ROOT/f'releases/pebbletosh-{v}-source.zip';shutil.copy2(source_zip,out/source_zip.name)
  for name in ['banner.png','banner-social-square.png','emery_overview.gif']:shutil.copy2(ROOT/'screenshots'/name,out/name)
- report={'version':v,'github_pbw_sha256':sha(target.read_bytes()),'store_pbw_sha256':sha(original.read_bytes()),'sanitized_metadata_entries':changed,'runtime_payload_matches_store':True,'note':'GitHub PBW differs only in debug source-map metadata: a local SDK home-directory path was replaced with a portable label. Native binaries, resources, phone runtime, app identity and embedded source remain byte-identical to the verified store release.'}
+ report={'version':v,'github_pbw_sha256':sha(target.read_bytes()),'store_pbw_sha256':sha(original.read_bytes()),'sanitized_metadata_entries':changed,'runtime_payload_matches_store':True,'note':('GitHub and store PBWs are byte-identical; portable debug metadata was prepared before publication.' if not changed else 'Only debug source-map metadata differs; all runtime files and embedded source match the store PBW.')}
  (ROOT/f'releases/github-{v}.json').write_text(json.dumps(report,indent=2)+'\n');shutil.copy2(ROOT/f'releases/github-{v}.json',out/f'github-{v}.json')
  assets=sorted(p for p in out.iterdir() if p.is_file() and p.name!='SHA256SUMS.txt')
  (out/'SHA256SUMS.txt').write_text(''.join(sha(p.read_bytes())+'  '+p.name+'\n' for p in assets))
