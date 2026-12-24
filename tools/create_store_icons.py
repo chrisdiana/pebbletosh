@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Generate the original full-circle Pebbletosh store and launcher marks."""
+"""Generate full-circle store marks; preserve the classic computer launcher icon."""
 from pathlib import Path
 from PIL import Image
 ROOT=Path(__file__).resolve().parents[1]
@@ -15,4 +15,3 @@ def icon(size,mono=False):
  return im
 if __name__=='__main__':
  for n in (80,144):icon(n).save(ROOT/f'resources/store/icon_{n}x{n}.png')
- icon(25,True).save(ROOT/'resources/images/launcher.png')

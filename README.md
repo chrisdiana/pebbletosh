@@ -2,9 +2,9 @@
 
 ![Pebbletosh: a classic desktop on your wrist](screenshots/banner.png)
 
-[Get Pebbletosh on the Pebble Store](https://apps.repebble.com/2741e985674d4c54a4f19550) · Release **2.5.1** for Pebble Time 2. The app download includes the complete source archive under `source/`.
-Version **2.5.1**. A standalone System 3 / Mac OS 9 inspired desktop for Pebble Time 2 (`emery`, 200 × 228), written in native C. Documents and JavaScript work offline without a ROM or original Macintosh software. The app was previously named Macintosh; the existing UUID, saved documents and backup-format identifier remain compatible.
-Version 2.5.1 reduces the menu circle to 12 pixels and centers it in the menu bar. Native screenshots, the desktop tour and marketing artwork match the updated proportions. The Screensaver menu item, documents and preferences remain compatible.
+[Get Pebbletosh on the Pebble Store](https://apps.repebble.com/2741e985674d4c54a4f19550) · Release **2.5.2** for Pebble Time 2. The app download includes the complete source archive under `source/`.
+Version **2.5.2**. A standalone System 3 / Mac OS 9 inspired desktop for Pebble Time 2 (`emery`, 200 × 228), written in native C. Documents and JavaScript work offline without a ROM or original Macintosh software. The app was previously named Macintosh; the existing UUID, saved documents and backup-format identifier remain compatible.
+Version 2.5.2 restores the classic computer launcher icon and adds a black-and-white lined gradient to the System 3 circle. The compact menu spacing, Screensaver menu item, documents and preferences remain compatible.
 
 ## Controls
 
@@ -131,7 +131,7 @@ Pebbletosh is released under [GNU AGPL version 3](LICENSE). Corresponding editab
 
 ## GitHub releases
 
-[GitHub releases](https://github.com/chrisdiana/pebbletosh/releases) include an installable PBW, complete corresponding source, checksums, a store banner and a square social image. The store and GitHub PBWs use portable debug source-map metadata and match byte for byte. See [release audit](docs/RELEASE_AUDIT.md) and [GitHub artifact record](releases/github-2.5.1.json). Build output, emulator profiles, phone/watch data and local diagnostics stay outside Git history.
+[GitHub releases](https://github.com/chrisdiana/pebbletosh/releases) include an installable PBW, complete corresponding source, checksums, a store banner and a square social image. The store and GitHub PBWs use portable debug source-map metadata and match byte for byte. See [release audit](docs/RELEASE_AUDIT.md) and [GitHub artifact record](releases/github-2.5.2.json). Build output, emulator profiles, phone/watch data and local diagnostics stay outside Git history.
 
 The [square social image](screenshots/banner-social-square.png) is 1254 × 1254. The [store banner](screenshots/banner.png) is 720 × 320.
 
@@ -143,4 +143,4 @@ In either desktop style, choose **Screensaver** from the desktop menu, directly 
 
 ## Full-circle branding
 
-Pebbletosh uses an original full-circle mark: solid black in System 3, or six horizontal green, yellow, coral, red, purple and blue bands in Mac OS 9. The same mark appears in the desktop menu, centered About dialog, launcher and store icons. The menu uses a 12-pixel circle centered in the 18-pixel bar; About retains its 16-pixel circle. Coral uses the nearest supported watch color, RGB (255, 170, 170). The application UUID and saved data remain unchanged.
+Pebbletosh uses an original full-circle mark: six light-to-dark horizontal line-screen bands in System 3, or six horizontal green, yellow, coral, red, purple and blue bands in Mac OS 9. The circle mark appears in the desktop menu, centered About dialog and store icons. The watch app list uses the original monochrome classic-computer launcher icon. The menu uses a 12-pixel circle centered in the 18-pixel bar; About retains its 16-pixel circle. Coral uses the nearest supported watch color, RGB (255, 170, 170). The application UUID and saved data remain unchanged.

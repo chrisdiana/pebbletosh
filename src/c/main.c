@@ -153,7 +153,7 @@ static bool about_dialog,time12;
 static uint8_t mac_wallpaper;
 #include "time_format.h"
 #ifndef APP_VERSION
-#define APP_VERSION "2.5.1"
+#define APP_VERSION "2.5.2"
 #endif
 static GPoint last, start, anchor;
 static int dragging = -1,title_drag_candidate=-1;

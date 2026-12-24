@@ -18,7 +18,7 @@ def main():
  def get_app(identifier):
   r=session.get(BASE+'/api/dashboard/apps/'+identifier,timeout=30);r.raise_for_status();return r.json()['app']
  current=app_id();existing=get_app(current) if current else None
- if existing:assert existing['description'].strip()==Path('store/description.txt').read_text().strip(),'Store description changed; reconcile before publication'
+ if existing:assert existing['description'].strip()==Path('store/description.txt').read_text().strip() or '--update-description' in sys.argv,'Store description changed; reconcile it or explicitly authorize --update-description'
  already=existing and existing.get('latest_release',{}).get('version')==report['version'] and existing['latest_release'].get('is_published')
  if not already:
   command=['pebble','publish','--pbw',str(release),'--non-interactive','--name','Pebbletosh','--description',Path('store/description.txt').read_text(),'--release-notes',Path('store/release-notes.txt').read_text(),'--category','tools','--source','https://github.com/chrisdiana/pebbletosh','--icon-small','resources/store/icon_80x80.png','--icon-large','resources/store/icon_144x144.png','--no-gif-all-platforms','--screenshots',*report['selected_screenshots']]

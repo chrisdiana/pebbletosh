@@ -1,0 +1,221 @@
+{
+  "name": "Pebbletosh",
+  "version": "2.5.2",
+  "uuid": "ba2f3da7-72bd-4918-88c5-c400f9df8658",
+  "category": "tools",
+  "platforms": [
+    "emery"
+  ],
+  "status": "published; PBW, source and artwork verified",
+  "pbw": "releases/pebbletosh-2.5.2.pbw",
+  "pbw_sha256": "d645b4001581950f0b480df6ae4770c59cffbc1009f753120a0492e8a7e96551",
+  "pbw_bytes": 358020,
+  "binary_bundle_sha256": "eaa553864a3e66e85b9cff23ceca6a200bb1f0a403ba9fe57e99466b411f7eee",
+  "sanitized_metadata_entries": [
+    "pebble-js-app.js.map"
+  ],
+  "source_archive": "releases/pebbletosh-2.5.2-source.zip",
+  "source_sha256": "50a1f7063d67adde492d5d032c947bfd2fb40f3f33db5a074014d6e175c3976d",
+  "source_in_pbw": "source/pebbletosh-2.5.2-source.zip",
+  "static_footprint_bytes": 126597,
+  "heap_capacity_bytes": 4475,
+  "selected_screenshots": [
+    "screenshots/emery_overview.gif",
+    "screenshots/emery_system3.png",
+    "screenshots/emery_macos9.png",
+    "screenshots/emery_paint.png",
+    "screenshots/emery_finder.png"
+  ],
+  "assets": {
+    "screenshots/emery_system3.png": {
+      "size": [
+        200,
+        228
+      ],
+      "bytes": 1754,
+      "sha256": "2dbefd8acc93020f2b9df7c596d7270d0eb1c215602199fae6dc4d36cb526471"
+    },
+    "screenshots/emery_macos9.png": {
+      "size": [
+        200,
+        228
+      ],
+      "bytes": 1710,
+      "sha256": "8b660a3ad815d517ed6a912ac67d199af36fd659a1c180eb0a1cd8b6d5a00c25"
+    },
+    "screenshots/emery_paint.png": {
+      "size": [
+        200,
+        228
+      ],
+      "bytes": 2443,
+      "sha256": "d73987fe0beea72ef6fec1f56287b2e9f40e994d7a6f8a1ef525d1c76d811bd7"
+    },
+    "screenshots/emery_overview.gif": {
+      "size": [
+        200,
+        228
+      ],
+      "bytes": 10910,
+      "sha256": "c490531b2bae7fa7a557782db39477cd123383d0f43e34dfbfc417801684cd95"
+    },
+    "screenshots/emery_finder.png": {
+      "size": [
+        200,
+        228
+      ],
+      "bytes": 2593,
+      "sha256": "4fa9ce6ddde8cd7d31964e874c19da9365401dcbd8dacc8abba2c5fd9f13833d"
+    },
+    "screenshots/banner.png": {
+      "size": [
+        720,
+        320
+      ],
+      "bytes": 246944,
+      "sha256": "3122896c04045e14cbb5a56a9a48ba74e18ae04be0d993aec2338f3bf2f04bd4"
+    },
+    "screenshots/banner-social-square.png": {
+      "size": [
+        1254,
+        1254
+      ],
+      "bytes": 1579222,
+      "sha256": "8bd402ceb1ddd4af099fc40d337ab03d812cea1e98720c0cfe4ccc7796c422b1"
+    },
+    "resources/store/icon_80x80.png": {
+      "size": [
+        80,
+        80
+      ],
+      "bytes": 480,
+      "sha256": "b81ec24b81c8806395e3aa833d108e07a27d403ccaf22638bbd40c5937e166b0"
+    },
+    "resources/store/icon_144x144.png": {
+      "size": [
+        144,
+        144
+      ],
+      "bytes": 846,
+      "sha256": "0259490fcf63d832d50abb9307125debc643975897873c61e28259df68645697"
+    }
+  },
+  "checks": [
+    "PBW identity/version/platform",
+    "Runtime binary and resource ZIP entries unchanged; debug source-map SDK paths sanitized",
+    "Complete distributable source included in PBW",
+    "Artwork dimensions and hashes"
+  ],
+  "physical_phone_checks_remaining": [
+    "Native settings webview file import/export acceptance",
+    "Alarm delivery and snooze on physical watch"
+  ],
+  "publication": {
+    "app_id": "2741e985674d4c54a4f19550",
+    "listing_url": "https://apps.repebble.com/2741e985674d4c54a4f19550",
+    "version": "2.5.2",
+    "published_at": "2026-12-24T22:03:25.349",
+    "visibility": "listed",
+    "download_url": "https://appstore-api.repebble.com/api/assets/pbw/2741e985674d4c54a4f19550/2.5.2/80ac767f-57d7-43b4-b525-3f675768786c.pbw",
+    "download_sha256": "d645b4001581950f0b480df6ae4770c59cffbc1009f753120a0492e8a7e96551",
+    "download_matches_release": true,
+    "source_in_download_verified": true,
+    "verified_assets": [
+      {
+        "path": "screenshots/emery_overview.gif",
+        "url": "https://appstore-api.repebble.com/api/assets/screenshots/2741e985674d4c54a4f19550/emery/ac4f21b3-d5f3-4803-b6a3-c7ddf8eedead.gif",
+        "mean_absolute_rgb_error": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "path": "screenshots/emery_system3.png",
+        "url": "https://appstore-api.repebble.com/api/assets/screenshots/2741e985674d4c54a4f19550/emery/5520adf6-9ce1-42cf-9812-5fceb13dee45.png",
+        "mean_absolute_rgb_error": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "path": "screenshots/emery_macos9.png",
+        "url": "https://appstore-api.repebble.com/api/assets/screenshots/2741e985674d4c54a4f19550/emery/6be9b698-e433-4d0e-a46f-1eb7ad1b8035.png",
+        "mean_absolute_rgb_error": [
+          0.0077192982456140355,
+          0.02736842105263158,
+          0.006228070175438596
+        ]
+      },
+      {
+        "path": "screenshots/emery_paint.png",
+        "url": "https://appstore-api.repebble.com/api/assets/screenshots/2741e985674d4c54a4f19550/emery/97575cf1-77c6-4fe2-919f-af31fe46221d.png",
+        "mean_absolute_rgb_error": [
+          0.016096491228070175,
+          0.1243859649122807,
+          0.042105263157894736
+        ]
+      },
+      {
+        "path": "screenshots/emery_finder.png",
+        "url": "https://appstore-api.repebble.com/api/assets/screenshots/2741e985674d4c54a4f19550/emery/c6b52878-dab1-4f3f-aee5-baf47476436c.png",
+        "mean_absolute_rgb_error": [
+          0.0077192982456140355,
+          0.02736842105263158,
+          0.006228070175438596
+        ]
+      },
+      {
+        "path": "screenshots/banner.png",
+        "url": "https://appstore-api.repebble.com/api/assets/banners/2741e985674d4c54a4f19550/emery/dfd5100b-6020-4ce2-b176-3ba916fb55bd.png",
+        "mean_absolute_rgb_error": [
+          0.7081206597222223,
+          0.670234375,
+          0.8362717013888888
+        ]
+      },
+      {
+        "path": "resources/store/icon_80x80.png",
+        "url": "https://appstore-api.repebble.com/api/assets/icons/2741e985674d4c54a4f19550/small/408a4359-4e7b-4b7b-80d1-9451057584ee.png",
+        "mean_absolute_rgb_error": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "path": "resources/store/icon_144x144.png",
+        "url": "https://appstore-api.repebble.com/api/assets/icons/2741e985674d4c54a4f19550/large/2dff414a-b978-4f8a-be35-314a50d2ce62.png",
+        "mean_absolute_rgb_error": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      }
+    ],
+    "tour": {
+      "path": "screenshots/emery_overview.gif",
+      "url": "https://appstore-api.repebble.com/api/assets/screenshots/2741e985674d4c54a4f19550/emery/ac4f21b3-d5f3-4803-b6a3-c7ddf8eedead.gif",
+      "order": [
+        "desktop",
+        "paint",
+        "editor",
+        "clock"
+      ],
+      "durations_ms": [
+        2500,
+        2000,
+        2500,
+        2000
+      ],
+      "size": [
+        200,
+        228
+      ],
+      "sha256": "c490531b2bae7fa7a557782db39477cd123383d0f43e34dfbfc417801684cd95",
+      "first_frame_verified": "desktop",
+      "published_bytes_match": true
+    }
+  }
+}

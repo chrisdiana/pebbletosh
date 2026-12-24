@@ -5,7 +5,6 @@ Pebbletosh brings the feel of an early Macintosh to Pebble Time 2. Switch betwee
 PAINT. WRITE. EXPLORE.
 Browse documents and folders in Finder. Write with the on-watch keyboard in Note Pad or Code Editor. Cut, copy, paste and undo across the editors. Make small paintings with multiple brush sizes, color inks and dithered grays.
 
-
 A LITTLE DESKTOP, COMPLETE WITH EXTRAS
 Calculator, Calendar, and a Clock with analog time, six world cities and 3 alarms are included. Transfer files over Bluetooth to you phone. Run a small subset of JavaScript directly on the watch. Try the included bouncing-ball example, or make your own. 
 

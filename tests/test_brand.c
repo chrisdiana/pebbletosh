@@ -10,15 +10,23 @@ static void pixel(GContext*c,GPoint p){(void)c;assert(p.x>=0&&p.x<16&&p.y>=0&&p.
 #define graphics_draw_pixel pixel
 #include "../src/c/brand.inc"
 int main(void){
- for(theme=0;theme<2;theme++){
-  memset(raster,-1,sizeof raster);draw_brand_at(NULL,0,0);
-  for(int y=0;y<16;y++)for(int x=0;x<16;x++){
-   assert(raster[y][x]==raster[y][15-x]);
-   assert((raster[y][x]>=0)==(raster[15-y][x]>=0));
-   if(!theme&&raster[y][x]>=0)assert(raster[y][x]==GColorBlack);
+ for(int size=12;size<=16;size+=4)for(theme=0;theme<2;theme++){
+  memset(raster,-1,sizeof raster);draw_brand_sized(NULL,0,0,size);
+  for(int y=0;y<size;y++)for(int x=0;x<size;x++){
+   assert(raster[y][x]==raster[y][size-1-x]);
+   assert((raster[y][x]>=0)==(raster[size-1-y][x]>=0));
+   if(!theme&&raster[y][x]>=0)assert(raster[y][x]==GColorBlack||raster[y][x]==GColorWhite);
   }
-  if(theme){int colors[6]={GColorGreen,GColorYellow,GColorFromRGB(255,170,170),GColorRed,GColorPurple,GColorCobaltBlue};for(int y=0;y<16;y++)assert(raster[y][8]==colors[y*6/16]);}
-  assert(raster[0][0]==-1&&raster[7][0]>=0&&raster[7][15]>=0);
+  if(theme){int colors[6]={GColorGreen,GColorYellow,GColorFromRGB(255,170,170),GColorRed,GColorPurple,GColorCobaltBlue};for(int y=0;y<size;y++)assert(raster[y][size/2]==colors[y*6/size]);}
+  if(!theme){
+   int whites=0,blacks=0,light_white=0,dark_white=0;
+   for(int y=0;y<size;y++)for(int x=0;x<size;x++){
+    whites+=raster[y][x]==GColorWhite;blacks+=raster[y][x]==GColorBlack;
+    if(raster[y][x]==GColorWhite){if(y<size/2)light_white++;else dark_white++;}
+   }
+   assert(whites>0&&blacks>0&&light_white>dark_white);
+  }
+  assert(raster[0][0]==-1&&raster[size/2][0]>=0&&raster[size/2][size-1]>=0);
  }
  puts("Brand rendering passed.");
 }
