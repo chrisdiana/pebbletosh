@@ -30,3 +30,9 @@ Release preparation removes local SDK home-directory paths from debug source-map
 The release snapshot, Git history and recursively expanded download archives are checked before upload; reports stay in ignored local artifacts. Public commits continue to use the GitHub no-reply address.
 
 2.5.0 checks: Gitleaks found 0 findings in the staged changes, public download assets (including nested archives), and existing Git history. The separate privacy scan checked 344 staged files and archive entries with 0 findings. The four native tour frames match their PNG captures exactly. Store image optimization can merge nearby colors in PNG screenshots; verification permits the observed small palette error while requiring the exact new circle silhouette. The animated tour and downloaded PBW must match byte for byte.
+
+## Version 2.5.1
+
+The menu circle is reduced from 16 to 12 pixels and centered vertically in both themes. Native screenshots and tour frames are recaptured from the isolated emulator; marketing images show the smaller mark. About and launcher/store icon dimensions are preserved. The store description remains unchanged. Publication uses the same source-inclusive PBW for the store and GitHub, with portable SDK debug metadata. The release snapshot and downloads are scanned again before upload.
+
+2.5.1 verification: the 25 C and 2 JavaScript suites pass; both themes were checked in the isolated native emulator. Gitleaks and the separate privacy scan found 0 findings in the release snapshot and downloads (347 files and archive entries checked). The store download, embedded corresponding source, native tour, five screenshots, banner and transparent icons were downloaded and verified after publication.

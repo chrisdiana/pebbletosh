@@ -31,6 +31,20 @@
           "prompt": "Edit this existing Pebbletosh marketing image to adopt the approved new brand mark. Replace ONLY the tiny Apple logo at the upper-left of the watch screen's menu bar with a PERFECTLY ROUND FULL CIRCLE, with six horizontal bands in this exact top-to-bottom sequence: GREEN, YELLOW, CORAL (pink salmon, not orange), RED, PURPLE, BLUE. The second reference is ONLY the new circle icon design/color reference. It has NO leaf, NO stem, NO notch, NO cutout, NO P or any interior symbol. Render the circle as crisp native pixel art at the same small menu-icon size and position, matching the screenshot's pixel density. There should be no recognizable Apple silhouette remaining anywhere in this image. Keep ALL other image elements unchanged: Pebbletosh headline, 'A classic desktop on your wrist.' subtitle, 'PAINT. WRITE. EXPLORE.' feature line, decorative rainbow divider, cream background, dither pattern, stepped border, watch case, bands, lighting, screen desktop wallpaper and System Disk/Trash icons. Do not add a large logo anywhere else. Preserve composition and original aspect ratio exactly. This is the square social image; preserve the full square framing and complete watch."
         }
       ]
+    },
+    {
+      "change": "2.5.1: smaller 12px menu circle with vertical padding",
+      "tool": "built-in image_gen",
+      "edits": [
+        {
+          "key": "master251",
+          "prompt": "Use case: precise-object-edit. Make one tiny localized change only: shrink the circular rainbow mark at the far LEFT of the gray menu bar inside the watch screen to 75% of its current diameter, and keep its center in the same place. It must have clear gray padding above and below like the supporting actual native screenshot: a 12px circle centered in an 18px menu bar. Keep the complete circle silhouette and six horizontal bands top to bottom green, yellow, coral pink, red, purple, blue. No leaf, stem, bite, notch or letters. Image 1 is the edit target; image 2 is a supporting reference only for the native small mark proportions. Preserve absolutely everything else in image 1: Pebbletosh headline, exact subtitle 'A classic desktop on your wrist.', exact feature line 'PAINT. WRITE. EXPLORE.', decorative rainbow divider, cream background, dithering, stepped border, watch case/straps/light/shadow, desktop wallpaper, System Disk/Trash icons and pointer. Do not move any menu text. Refill the cleared old circle pixels with the same flat gray menu background. Do not redesign, crop or add elements. Preserve the landscape master at 1681x936."
+        },
+        {
+          "key": "social251",
+          "prompt": "Use case: precise-object-edit. Make one tiny localized change only: shrink the circular rainbow mark at the far LEFT of the gray menu bar inside the watch screen to 75% of its current diameter, and keep its center in the same place. It must have clear gray padding above and below like the supporting actual native screenshot: a 12px circle centered in an 18px menu bar. Keep the complete circle silhouette and six horizontal bands top to bottom green, yellow, coral pink, red, purple, blue. No leaf, stem, bite, notch or letters. Image 1 is the edit target; image 2 is a supporting reference only for the native small mark proportions. Preserve absolutely everything else in image 1: Pebbletosh headline, exact subtitle 'A classic desktop on your wrist.', exact feature line 'PAINT. WRITE. EXPLORE.', decorative rainbow divider, cream background, dithering, stepped border, watch case/straps/light/shadow, desktop wallpaper, System Disk/Trash icons and pointer. Do not move any menu text. Refill the cleared old circle pixels with the same flat gray menu background. Do not redesign, crop or add elements. Preserve the square image at 1254x1254 and complete watch framing."
+        }
+      ]
     }
   ]
 }

@@ -153,7 +153,7 @@ static bool about_dialog,time12;
 static uint8_t mac_wallpaper;
 #include "time_format.h"
 #ifndef APP_VERSION
-#define APP_VERSION "2.5.0"
+#define APP_VERSION "2.5.1"
 #endif
 static GPoint last, start, anchor;
 static int dragging = -1,title_drag_candidate=-1;
@@ -1448,7 +1448,7 @@ static bool menu_enabled(int kind, int i) {
   return count > 0;
 }
 #include "brand.inc"
-static void draw_brand(GContext*c){draw_brand_at(c,5,1);}
+static void draw_brand(GContext*c){draw_menu_brand(c);}
 static void draw_desktop_item(GContext *c, int i) {
 #ifndef PBL_SDK_3
  perf_desktop_items++;

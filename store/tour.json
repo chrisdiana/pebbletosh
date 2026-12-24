@@ -1,6 +1,6 @@
 {
   "path": "screenshots/emery_overview.gif",
-  "url": "https://appstore-api.repebble.com/api/assets/screenshots/2741e985674d4c54a4f19550/emery/00141571-4942-4ffc-b738-09137e6fa292.gif",
+  "url": "https://appstore-api.repebble.com/api/assets/screenshots/2741e985674d4c54a4f19550/emery/9e01b47f-4894-497d-bb51-d6ef950df018.gif",
   "order": [
     "desktop",
     "paint",
@@ -17,7 +17,7 @@
     200,
     228
   ],
-  "sha256": "8b1075042556ebf8b30d77ac7c566992840ed5fd81eee272a6cc696f4f5f6792",
+  "sha256": "c490531b2bae7fa7a557782db39477cd123383d0f43e34dfbfc417801684cd95",
   "first_frame_verified": "desktop",
   "published_bytes_match": true
 }

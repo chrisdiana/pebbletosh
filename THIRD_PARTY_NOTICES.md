@@ -1,4 +1,4 @@
-# Pebbletosh 2.5.0 — third-party notices
+# Pebbletosh 2.5.1 — third-party notices
 
 Pebbletosh is distributed under the GNU Affero General Public License, version 3 (AGPL-3.0-only). The complete license is in [LICENSE](LICENSE). Original project contributions and the combined application are distributed under that license; separately supplied SDK components retain their own terms.
 

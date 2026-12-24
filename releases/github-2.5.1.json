@@ -1,0 +1,8 @@
+{
+  "version": "2.5.1",
+  "github_pbw_sha256": "9b69224dfc87f3a849ca8965a48d50e22f4a086f0cf9f6a7c6ffbc10ba824f80",
+  "store_pbw_sha256": "9b69224dfc87f3a849ca8965a48d50e22f4a086f0cf9f6a7c6ffbc10ba824f80",
+  "sanitized_metadata_entries": [],
+  "runtime_payload_matches_store": true,
+  "note": "GitHub and store PBWs are byte-identical; portable debug metadata was prepared before publication."
+}
