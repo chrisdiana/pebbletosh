@@ -1,5 +1,7 @@
-Restored the classic computer icon in the watch app list.
+New offline Terminal with shared Finder files and folders, file commands, pipes, redirection, Tab completion and a stateful JavaScript REPL.
 
-System 3 now uses a black-and-white lined gradient in its circle mark, with six bands of progressively denser shading. The menu keeps its compact 12-pixel size and spacing; the About window uses the same monochrome treatment.
+Code Editor and Terminal now offer Gothic and Fira Mono with three text sizes and independently saved font settings.
 
-Includes a small description spacing cleanup. Existing documents, paintings, preferences and the flying-toasters screensaver remain available.
+Refined the System 3 circle with continuous stripes and a closed outline. Terminal sits below Code Editor in the app menu; System Disk remains on the desktop.
+
+Existing documents, paintings, preferences and the screensaver remain compatible.

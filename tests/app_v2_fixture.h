@@ -59,6 +59,9 @@ static void fixture_reset(bool fresh) {
   haptic = false;
   editor_dark = 0;
   editor_mono = 0;
+  editor_typeface = 0;
+  terminal_typeface = 1;
+  editor_size = terminal_size = 0;
   caret = scroll = 0;
   finder_scroll = 0;
   text_view = 2;

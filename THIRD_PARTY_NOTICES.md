@@ -37,6 +37,10 @@ Named editor palettes refer to their original theme projects, including [Dracula
 
 Building and running the app uses the separately supplied Pebble SDK and watch firmware. System fonts are requested through SDK font APIs; font binaries are not vendored in this source tree. The application license does not relicense the SDK, firmware, SDK libraries, or system fonts. Their applicable notices and terms remain with their respective distributions.
 
+## Fira Mono
+
+Fira Mono Regular is bundled from the Pebble SDK's Moddable assets, with digitized data copyright 2012–2015 The Mozilla Foundation and Telefonica S.A. It is licensed under the SIL Open Font License 1.1. See [the full font license](resources/fonts/OFL.txt) and [font source notes](resources/fonts/README.md). The watch bundle also includes the full license as a raw resource. Upstream: https://github.com/mozilla/Fira.
+
 ## Vintage interface and trademarks
 
 The vintage desktop interface is an original recreation. No Apple ROM images, Macintosh operating-system code, or Mac OS binaries are bundled. Apple, Macintosh, Mac, Mac OS, and System names are used to identify historical interface references and remain the property of their respective owners. Pebbletosh is an independent project and is not affiliated with or endorsed by Apple or the referenced theme projects.

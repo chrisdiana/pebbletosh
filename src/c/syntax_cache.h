@@ -2,7 +2,7 @@
 #include "syntax.h"
 #include <stdbool.h>
 #define SYNTAX_CACHE_MAX 2048
-#define SYNTAX_CACHE_BYTES 1024
+#define SYNTAX_CACHE_BYTES 768
 typedef struct {
  uint8_t packed[SYNTAX_CACHE_BYTES];
  uint32_t generation;

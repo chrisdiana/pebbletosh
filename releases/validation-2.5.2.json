@@ -48,16 +48,16 @@
         200,
         228
       ],
-      "bytes": 2443,
-      "sha256": "d73987fe0beea72ef6fec1f56287b2e9f40e994d7a6f8a1ef525d1c76d811bd7"
+      "bytes": 2795,
+      "sha256": "ca7f97ad7a8a2a34f90031fecde77191390c196e84eec830844c558876445ef9"
     },
     "screenshots/emery_overview.gif": {
       "size": [
         200,
         228
       ],
-      "bytes": 10910,
-      "sha256": "c490531b2bae7fa7a557782db39477cd123383d0f43e34dfbfc417801684cd95"
+      "bytes": 11781,
+      "sha256": "b54742b387b94de751d888c06a6ed9b692e52b34605664500b4f30a08d73fa4c"
     },
     "screenshots/emery_finder.png": {
       "size": [
@@ -123,7 +123,7 @@
     "verified_assets": [
       {
         "path": "screenshots/emery_overview.gif",
-        "url": "https://appstore-api.repebble.com/api/assets/screenshots/2741e985674d4c54a4f19550/emery/ac4f21b3-d5f3-4803-b6a3-c7ddf8eedead.gif",
+        "url": "https://appstore-api.repebble.com/api/assets/screenshots/2741e985674d4c54a4f19550/emery/6c68e659-022e-4e43-aa5f-3703006d72d3.gif",
         "mean_absolute_rgb_error": [
           0.0,
           0.0,
@@ -150,11 +150,11 @@
       },
       {
         "path": "screenshots/emery_paint.png",
-        "url": "https://appstore-api.repebble.com/api/assets/screenshots/2741e985674d4c54a4f19550/emery/97575cf1-77c6-4fe2-919f-af31fe46221d.png",
+        "url": "https://appstore-api.repebble.com/api/assets/screenshots/2741e985674d4c54a4f19550/emery/abdda53c-9e3a-44aa-8719-4b8a3cc310bb.png",
         "mean_absolute_rgb_error": [
-          0.016096491228070175,
-          0.1243859649122807,
-          0.042105263157894736
+          0.05339912280701754,
+          0.18662280701754386,
+          0.07734649122807018
         ]
       },
       {
@@ -196,7 +196,7 @@
     ],
     "tour": {
       "path": "screenshots/emery_overview.gif",
-      "url": "https://appstore-api.repebble.com/api/assets/screenshots/2741e985674d4c54a4f19550/emery/ac4f21b3-d5f3-4803-b6a3-c7ddf8eedead.gif",
+      "url": "https://appstore-api.repebble.com/api/assets/screenshots/2741e985674d4c54a4f19550/emery/6c68e659-022e-4e43-aa5f-3703006d72d3.gif",
       "order": [
         "desktop",
         "paint",
@@ -213,7 +213,7 @@
         200,
         228
       ],
-      "sha256": "c490531b2bae7fa7a557782db39477cd123383d0f43e34dfbfc417801684cd95",
+      "sha256": "b54742b387b94de751d888c06a6ed9b692e52b34605664500b4f30a08d73fa4c",
       "first_frame_verified": "desktop",
       "published_bytes_match": true
     }

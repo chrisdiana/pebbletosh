@@ -1,6 +1,6 @@
 {
   "name": "pebbletosh",
-  "version": "2.5.2",
+  "version": "2.6.0",
   "author": "Chris",
   "private": true,
   "dependencies": {},
@@ -21,6 +21,34 @@
           "name": "LAUNCHER_ICON",
           "file": "images/launcher.png",
           "menuIcon": true
+        },
+        {
+          "type": "raw",
+          "name": "TERMINAL_MESSAGES",
+          "file": "data/terminal-messages.bin"
+        },
+        {
+          "type": "font",
+          "name": "TERMINAL_MONO_12",
+          "file": "fonts/FiraMono-Regular.ttf",
+          "characterRegex": "[ -~]"
+        },
+        {
+          "type": "raw",
+          "name": "FIRA_MONO_LICENSE",
+          "file": "fonts/OFL.txt"
+        },
+        {
+          "type": "font",
+          "name": "TERMINAL_MONO_14",
+          "file": "fonts/FiraMono-Regular.ttf",
+          "characterRegex": "[ -~]"
+        },
+        {
+          "type": "font",
+          "name": "TERMINAL_MONO_18",
+          "file": "fonts/FiraMono-Regular.ttf",
+          "characterRegex": "[ -~]"
         }
       ]
     },

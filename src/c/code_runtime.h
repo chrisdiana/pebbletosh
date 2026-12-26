@@ -28,3 +28,5 @@ typedef struct {
 void cr_start(CodeRuntime *, const char *, size_t);
 bool cr_step(CodeRuntime *);
 void cr_stop(CodeRuntime *);
+
+void cr_continue(CodeRuntime *, const char *, size_t);

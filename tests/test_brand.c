@@ -25,6 +25,30 @@ int main(void){
     if(raster[y][x]==GColorWhite){if(y<size/2)light_white++;else dark_white++;}
    }
    assert(whites>0&&blacks>0&&light_white>dark_white);
+   /* Every white stripe is one connected span, never two eye-like holes. */
+   for(int y=0;y<size;y++){
+    int runs=0;bool white=false;
+    for(int x=0;x<size;x++){
+     bool next=raster[y][x]==GColorWhite;
+     if(next&&!white)runs++;
+     white=next;
+    }
+    assert(runs<=1);
+   }
+   /* White bands must stay enclosed, including diagonal shoulder gaps. */
+   for(int y=0;y<size;y++)for(int x=0;x<size;x++)if(raster[y][x]==GColorWhite)
+    for(int dy=-1;dy<=1;dy++)for(int dx=-1;dx<=1;dx++){
+     assert(y+dy>=0&&y+dy<size&&x+dx>=0&&x+dx<size);
+     assert(raster[y+dy][x+dx]>=0);
+    }
+   if(size==12){
+    static const char*approved[]={
+     "....####....","..###  ###..",".##########.",".#        #.",
+     "############","#          #","############","############",
+     ".#        #.",".##########.","..########..","....####...."};
+    for(int y=0;y<size;y++)for(int x=0;x<size;x++)
+     assert(raster[y][x]==(approved[y][x]=='.'?-1:approved[y][x]=='#'?GColorBlack:GColorWhite));
+   }
   }
   assert(raster[0][0]==-1&&raster[size/2][0]>=0&&raster[size/2][size-1]>=0);
  }

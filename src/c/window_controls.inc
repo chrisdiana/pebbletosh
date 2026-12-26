@@ -15,7 +15,7 @@ static void window_scroll_info(int app,int *total,int *visible,int *offset){
  if(app==0){*total=finder_count();*visible=finder_visible();*offset=finder_scroll;return;}
  int saved=text_view;text_view=app;GRect area=note_area();const char *text=app==5&&code_output_view?code_runtime.output:note;
  int length=(int)strlen(text),byte=app==5&&code_output_view?output_scroll:scroll,start=0;
- *total=1;*offset=0;*visible=(area.size.h-(app==5&&code_output_view?19:0))/14;if(*visible<1)*visible=1;
+ *total=1;*offset=0;*visible=(area.size.h-(app==5&&code_output_view?19:0))/note_height();if(*visible<1)*visible=1;
  while(start<length){int next=window_next_line(app,text,start,area.size.w);if(next>=length&&text[length-1]!='\n')break;if(next<=byte)(*offset)++;(*total)++;start=next;}
  text_view=saved;
 }

@@ -2,9 +2,9 @@
 
 ![Pebbletosh: a classic desktop on your wrist](screenshots/banner.png)
 
-[Get Pebbletosh on the Pebble Store](https://apps.repebble.com/2741e985674d4c54a4f19550) · Release **2.5.2** for Pebble Time 2. The app download includes the complete source archive under `source/`.
-Version **2.5.2**. A standalone System 3 / Mac OS 9 inspired desktop for Pebble Time 2 (`emery`, 200 × 228), written in native C. Documents and JavaScript work offline without a ROM or original Macintosh software. The app was previously named Macintosh; the existing UUID, saved documents and backup-format identifier remain compatible.
-Version 2.5.2 restores the classic computer launcher icon and adds a black-and-white lined gradient to the System 3 circle. The compact menu spacing, Screensaver menu item, documents and preferences remain compatible.
+[Get Pebbletosh on the Pebble Store](https://apps.repebble.com/2741e985674d4c54a4f19550) · Release **2.6.0** for Pebble Time 2. The app download includes the complete source archive under `source/`.
+Version **2.6.0**. A standalone System 3 / Mac OS 9 inspired desktop for Pebble Time 2 (`emery`, 200 × 228), written in native C. Documents and JavaScript work offline without a ROM or original Macintosh software. The app was previously named Macintosh; the existing UUID, saved documents and backup-format identifier remain compatible.
+Version 2.6.0 adds an offline Terminal with file commands, Tab completion and a JavaScript REPL; independent font and text-size controls for Terminal and Code Editor; and a cleaner System 3 circle. Existing documents, paintings and preferences remain compatible.
 
 ## Controls
 
@@ -76,7 +76,7 @@ JSON backup **version 2** preserves typed full paths, folders, text, base64 pain
 
 Documents use two checksummed catalog snapshots and four payload slots per node, preserving durable snapshots while edits/uploads are staged. The reserved document budget is approximately **200 KB**, below the firmware's **1 MB** allowance. Save failures retain current text/painting and leave a valid durable snapshot available; unreadable stores are protected from automatic recreation.
 
-Legacy application saves **v1–v8** and the old flat text store migrate without erasing source banks. The old painting imports once as `Painting.paint`, including its Trash state. Preferences now use format **v11**. Documents/preferences save after idle, on close and at exit; retry failed saves before exiting.
+Legacy application saves **v1–v8** and the old flat text store migrate without erasing source banks. The old painting imports once as `Painting.paint`, including its Trash state. Preferences now use format **v13**, retaining older font choices and original text sizes on migration. Documents/preferences save after idle, on close and at exit; retry failed saves before exiting.
 
 Release captures use a separate fresh emulator persistence profile. Keep development profiles and device files outside source archives.
 
@@ -131,7 +131,7 @@ Pebbletosh is released under [GNU AGPL version 3](LICENSE). Corresponding editab
 
 ## GitHub releases
 
-[GitHub releases](https://github.com/chrisdiana/pebbletosh/releases) include an installable PBW, complete corresponding source, checksums, a store banner and a square social image. The store and GitHub PBWs use portable debug source-map metadata and match byte for byte. See [release audit](docs/RELEASE_AUDIT.md) and [GitHub artifact record](releases/github-2.5.2.json). Build output, emulator profiles, phone/watch data and local diagnostics stay outside Git history.
+[GitHub releases](https://github.com/chrisdiana/pebbletosh/releases) include an installable PBW, complete corresponding source, checksums, a store banner and a square social image. The store and GitHub PBWs use portable debug source-map metadata and match byte for byte. See [release audit](docs/RELEASE_AUDIT.md) and [GitHub artifact record](releases/github-2.6.0.json). Build output, emulator profiles, phone/watch data and local diagnostics stay outside Git history.
 
 The [square social image](screenshots/banner-social-square.png) is 1254 × 1254. The [store banner](screenshots/banner.png) is 720 × 320.
 
@@ -143,4 +143,29 @@ In either desktop style, choose **Screensaver** from the desktop menu, directly 
 
 ## Full-circle branding
 
-Pebbletosh uses an original full-circle mark: six light-to-dark horizontal line-screen bands in System 3, or six horizontal green, yellow, coral, red, purple and blue bands in Mac OS 9. The circle mark appears in the desktop menu, centered About dialog and store icons. The watch app list uses the original monochrome classic-computer launcher icon. The menu uses a 12-pixel circle centered in the 18-pixel bar; About retains its 16-pixel circle. Coral uses the nearest supported watch color, RGB (255, 170, 170). The application UUID and saved data remain unchanged.
+Pebbletosh uses an original full-circle mark: continuous horizontal stripes that become denser toward the bottom in System 3, or six horizontal green, yellow, coral, red, purple and blue bands in Mac OS 9. The circle mark appears in the desktop menu, centered About dialog and store icons. The watch app list uses the original monochrome classic-computer launcher icon. The menu uses a 12-pixel circle centered in the 18-pixel bar; About retains its 16-pixel circle. Coral uses the nearest supported watch color, RGB (255, 170, 170). The application UUID and saved data remain unchanged.
+
+
+## Terminal
+
+The native Terminal window shares Finder's documents and folders and uses the watch keyboard. It is directly below Code Editor in the desktop menu; System Disk is accessed from its desktop icon instead of that menu. Existing app IDs, saved documents and preferences are preserved.
+
+Commands: `help [command]`, `pwd`, `ls`, `cd`, `cat`, `head`, `tail`, `more`, `wc`, `date`, `sleep`, `true`, `false`, `open`, `run`, `mkdir`, `cp`, `mv`, `rm`, `save`, `clear`, `echo` and `js`. Quotes, `>`, `>>`, `<`, `|`, `&&` and `;` are supported. Text writes are staged; existing replacement/deletion requires confirmation. Paintings go to Trash. Recursive removal yields between files and reports partial completion on failure. `/` is the Documents root, not a host OS filesystem.
+
+The theme dialogs for **Code Editor** and **Terminal** each offer **Gothic** and **Fira Mono** font buttons plus a **Size** row above the color palettes. Gothic supports 14, 18 and 24 px; Fira Mono supports 12, 14 and 18 px. Each app remembers its own font and size across restarts. Code Editor defaults to Gothic 14; Terminal defaults to Fira Mono 12. Both fonts work in System 3 and Mac OS 9. Source wrapping, caret placement, Terminal pagination and prompt scrolling follow the selected font's metrics; changing fonts preserves source text, selections and Undo. Note Pad and interface labels keep their existing font.
+
+Fira Mono uses fixed advances of 7, 8 and 11 px at its three sizes. The font and its SIL Open Font License are included in the source and watch resources. The 32-byte preference record upgrades older versions with the original defaults and packs each app’s font and size into the existing 32-byte version 13 record. Earlier preferences retain their fonts and original text sizes.
+
+Press **Tab** on the watch keyboard to complete a command or a Finder path at the end of the input. A unique command/file adds a space; folders add `/`. Ambiguous matches extend the common prefix and list the choices. Completion is case-sensitive and supports absolute/relative paths, quoted or escaped names, pipes, chaining and redirection. `cd` completes folders. No command runs until Return. In the JS REPL, Tab keeps its four-space indentation behavior.
+
+`js` starts a stateful REPL with `:help`, `:save file.js`, `:clear`, `:reset` and `:exit`. `js "1 + 2;"` evaluates once. REPL inputs can continue across lines; functions and variables remain available in the active session. Switching apps ends the execution session while preserving its source for `save`. Existing Elk language, operation, stack, heap and output limits still apply. Save source with `save name.js`, or visible terminal output with `save --output log.txt`.
+
+Limits: 191 input characters, 40 tokens, 8 command arguments, one previous-command recall, 511 bytes of displayed scrollback and 2,048 bytes of REPL source/file/pipeline data. The bounded pipeline workspace reuses the filesystem's invalidated read cache, not editor or painting buffers. Error output stays visible during redirection; a failed/cancelled/oversize write retains the old file. `more` pages long wrapped text; Up/Down toolbar controls scroll, Return advances a page, and Back/Stop cancels the active job. Each sleep is limited to 3,600 seconds and uses a timer rather than blocking the UI.
+
+REPL source uses private scratch persistence keys 3500–3507, beyond document catalog/payload ranges. Only append-touched pages are written per input. Source is not included in backups or automatically restored after app relaunch. Default/example emulator documents are separate from user watch data.
+
+Native build now requires Clang (tested with 17) alongside the Pebble SDK's ARM libraries/linker. `pebble build` selects Clang with `-Oz`, frame-pointer omission, ARM EABI short enums, and the SDK's normal position-independent ABI. `tools/no_unwind.ld` discards unused EHABI records; explicit bounded `setjmp`/`longjmp` remains intact. `PEBBLETOSH_CC=gcc pebble build` is available for comparison but currently exceeds the 128 KiB target. Run `python3 tools/build_terminal_messages.py` after editing the indexed resource strings. Repeated machine outlining is disabled: Clang 17 generated a nested helper call without preserving its return address, exposed by native Appearance-panel testing. Full host tests remain compiler-independent.
+
+The 2.6.0 build occupies 129,029 bytes of the 128 KiB application RAM budget, leaving 2,043 bytes of linker heap capacity. Its native build bundle is 164,771 bytes before the release packager embeds the complete corresponding source. The build was installed successfully on the watch and approved for release. The separate phone import/export and alarm acceptance checks above remain outstanding.
+
+The original Terminal scope and acceptance criteria are in [the plan](docs/TERMINAL_PLAN.md). The release includes corresponding source and uses matching store/GitHub bundles.

@@ -1,18 +1,18 @@
-# Pebbletosh 2.5.2 — corresponding source
+# Pebbletosh 2.6.0 — corresponding source
 
-Pebbletosh 2.5.2 is released under the GNU Affero General Public License, version 3. The complete license is supplied in [LICENSE](LICENSE); third-party attribution and modifications are described in [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
+Pebbletosh 2.6.0 is released under the GNU Affero General Public License, version 3. The complete license is supplied in [LICENSE](LICENSE); third-party attribution and modifications are described in [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
 
-The release supplies its corresponding source as a source archive alongside the watch-app binary. The archive is identified as **Pebbletosh 2.5.2 source** and should be retained with this notice when redistributing the binary. The public source repository is <https://github.com/chrisdiana/pebbletosh>. The source is the preferred editable form, including the modified Elk engine, application code, resources, build definitions, phone configuration page, tests, and release notices. It contains no private signing credentials or device profiles. The release packager must include those source files, rather than substituting an upstream-only Elk archive or only a compiled `.pbw`.
+The release supplies its corresponding source as a source archive alongside the watch-app binary. The archive is identified as **Pebbletosh 2.6.0 source** and should be retained with this notice when redistributing the binary. The public source repository is <https://github.com/chrisdiana/pebbletosh>. The source is the preferred editable form, including the modified Elk engine, application code, resources, build definitions, phone configuration page, tests, and release notices. It contains no private signing credentials or device profiles. The release packager must include those source files, rather than substituting an upstream-only Elk archive or only a compiled `.pbw`.
 
 ## Build
 
-Extract the source archive and work in its project directory. Use an installed Pebble SDK with Emery support and Pebble Tool. The release was developed with SDK 4.44's ARM toolchain and the installed Emery SDK interface; select an SDK providing the required Emery APIs.
+Extract the source archive and work in its project directory. Use an installed Pebble SDK with Emery support and Pebble Tool. Clang 17 (or a compatible Clang) is required alongside SDK 4.44's ARM libraries and linker. The installed Emery SDK interface is used; select an SDK providing the required Emery APIs.
 
 ```sh
 pebble build
 ```
 
-The build definition is [wscript](wscript), and application metadata is [package.json](package.json). The resulting watch-app bundle is written under `build/`; the SDK may use the project-directory basename. The release bundle is named `pebbletosh-2.5.2.pbw`. The bundled offline phone page requires no hosted page or network service. The SDK is an external build prerequisite and is not included or relicensed by this source archive.
+The build definition is [wscript](wscript), and application metadata is [package.json](package.json). The resulting watch-app bundle is written under `build/`; the SDK may use the project-directory basename. The release bundle is named `pebbletosh-2.6.0.pbw`. The bundled offline phone page requires no hosted page or network service. The SDK is an external build prerequisite and is not included or relicensed by this source archive.
 
 ## Verify
 

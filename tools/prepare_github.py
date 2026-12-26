@@ -27,7 +27,7 @@ def main():
  assert all(n.endswith('.map') for n in changed)
  if not changed:shutil.copy2(original,target)
  source_zip=ROOT/f'releases/pebbletosh-{v}-source.zip';shutil.copy2(source_zip,out/source_zip.name)
- for name in ['banner.png','banner-social-square.png','emery_overview.gif']:shutil.copy2(ROOT/'screenshots'/name,out/name)
+ for name in ['banner.png','banner-social-square.png','emery_overview.gif','emery_terminal.png','emery_fonts.png','emery_system3.png','emery_macos9.png']:shutil.copy2(ROOT/'screenshots'/name,out/name)
  report={'version':v,'github_pbw_sha256':sha(target.read_bytes()),'store_pbw_sha256':sha(original.read_bytes()),'sanitized_metadata_entries':changed,'runtime_payload_matches_store':True,'note':('GitHub and store PBWs are byte-identical; portable debug metadata was prepared before publication.' if not changed else 'Only debug source-map metadata differs; all runtime files and embedded source match the store PBW.')}
  (ROOT/f'releases/github-{v}.json').write_text(json.dumps(report,indent=2)+'\n');shutil.copy2(ROOT/f'releases/github-{v}.json',out/f'github-{v}.json')
  assets=sorted(p for p in out.iterdir() if p.is_file() and p.name!='SHA256SUMS.txt')

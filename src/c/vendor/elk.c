@@ -1489,6 +1489,7 @@ void js_begin(struct js *js, const char *buf, size_t len) {
   js->code = buf; js->clen = (jsoff_t) len; js->pos = 0;
   js->tok = TOK_ERR; js->consumed = 1; js->flags = 0;
 }
+void js_repl_begin(struct js *js,const char *buf,size_t len){js->scope=js_glob(js);js->nogc=0;js_begin(js,buf,len);}
 jsval_t js_step(struct js *js, bool *done) {
   jsval_t result = js_mkundef();
   js->cstk = &result; js->fuel = 5000; js->bounded = true;

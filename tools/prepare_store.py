@@ -5,7 +5,7 @@ import hashlib,json,shutil,subprocess,zipfile
 from PIL import Image
 from prepare_github import sanitize
 ROOT=Path(__file__).resolve().parents[1]
-SHOTS=['screenshots/emery_system3.png','screenshots/emery_macos9.png','screenshots/emery_paint.png','screenshots/emery_overview.gif','screenshots/emery_finder.png']
+SHOTS=['screenshots/emery_overview.gif','screenshots/emery_system3.png','screenshots/emery_paint.png','screenshots/emery_terminal.png','screenshots/emery_fonts.png']
 def digest(path):return hashlib.sha256(path.read_bytes()).hexdigest()
 def main():
  p=ROOT;meta=json.loads((p/'package.json').read_text());v=meta['version'];releases=p/'releases';releases.mkdir(exist_ok=True)
@@ -22,9 +22,9 @@ def main():
  for name in ['store/description.txt','store/release-notes.txt','LICENSE','THIRD_PARTY_NOTICES.md']:assert (p/name).read_text().strip()
  # Only distributable sources: no user documents, emulator flash, tokens or build caches.
  source=releases/f'pebbletosh-{v}-source.zip'
- files=list(p.glob('*.md'))+[p/n for n in ['package.json','wscript','README.md','LICENSE','THIRD_PARTY_NOTICES.md','PUBLISHING.md','SOURCE_NOTICE.txt'] if (p/n).exists()]
- for directory in ['src','resources','tests','tools','store']:
-  files.extend(f for f in (p/directory).rglob('*') if f.is_file() and f.suffix not in ('.pyc','.pbw','.zip') and not any(x in f.parts for x in ['__pycache__','node_modules']) and f.name not in ('release.json','published.json'))
+ files=list(p.glob('*.md'))+[p/n for n in ['.gitignore','.gitattributes','package.json','wscript','README.md','LICENSE','THIRD_PARTY_NOTICES.md','PUBLISHING.md','SOURCE_NOTICE.txt'] if (p/n).exists()]
+ for directory in ['src','resources','tests','tools','store','docs']:
+  files.extend(f for f in (p/directory).rglob('*') if f.is_file() and f.suffix not in ('.pyc','.pbw','.zip') and not any(x in f.parts for x in ['__pycache__','node_modules']) and f.name not in ('release.json','published.json','tour.json'))
  with zipfile.ZipFile(source,'w',zipfile.ZIP_DEFLATED) as z:
   for f in sorted(set(files)):z.write(f,'pebbletosh-'+v+'/'+str(f.relative_to(p)))
  target=releases/f'pebbletosh-{v}.pbw';sanitized=[]

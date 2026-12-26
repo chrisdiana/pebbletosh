@@ -8,11 +8,14 @@ static void draw_brand_sized(GContext*c,int ax,int ay,int size){
   graphics_context_set_stroke_color(c,theme==THEME_MACOS9?bands[y*6/size]:GColorBlack);
   for(int x=edge[y];x<size-edge[y];x++){
    if(theme!=THEME_MACOS9){
-    /* Horizontal line screens become denser through six light-to-dark bands. */
-    static const uint8_t screen[2][4]={{0,2,1,3},{4,6,5,7}};
-    int mirrored=x<size/2?x:size-1-x;
-    bool outline=y==0||y==size-1||x==edge[y]||x==size-edge[y]-1;
-    bool ink=outline||screen[y&1][mirrored&3]<(y*6/size)*8/5;
+    /* Continuous stripes avoid isolated eye-like dots at menu size.
+     * Match the approved 12px preview, scaling its rows for About. */
+    int row=y*12/size;
+    bool white=row==1||row==3||row==5||row==8;
+    /* Join each expanding shoulder to the row above, enclosing stripes. */
+    bool shoulder=y>0&&(x<=edge[y-1]||x>=size-edge[y-1]-1);
+    bool outline=y==0||y==size-1||x==edge[y]||x==size-edge[y]-1||shoulder;
+    bool ink=outline||!white;
     graphics_context_set_stroke_color(c,ink?GColorBlack:GColorWhite);
    }
    graphics_draw_pixel(c,GPoint(ax+x,ay+y));

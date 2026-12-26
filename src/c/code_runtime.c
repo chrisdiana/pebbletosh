@@ -108,3 +108,9 @@ bool cr_step(CodeRuntime *r) {
   r->running=!r->error&&(!r->script_done||r->animating);return r->running;
 }
 void cr_stop(CodeRuntime *r){r->running=false;r->animating=false;}
+
+void cr_continue(CodeRuntime*r,const char*s,size_t n){
+ if(!r->js){cr_start(r,s,n);return;}
+ r->output_len=0;r->output[0]=0;r->error=r->truncated=r->script_done=r->animating=false;r->command_count=0;
+ js_repl_begin(r->js,s,n);r->running=true;
+}

@@ -24,6 +24,7 @@ static const uint8_t shapes[][4] = {
 };
 static const uint8_t offsets[] = {0, 7, 11, 24, 32, 40, 48, 55, 60, 68, 78};
 void finder_draw_icon(GContext *c, GPoint p, int kind) {
+  if(kind==FINDER_ICON_TERMINAL){graphics_draw_rect(c,GRect(p.x+1,p.y+2,16,14));graphics_draw_line(c,GPoint(p.x+4,p.y+6),GPoint(p.x+7,p.y+9));graphics_draw_line(c,GPoint(p.x+7,p.y+9),GPoint(p.x+4,p.y+12));graphics_draw_line(c,GPoint(p.x+10,p.y+12),GPoint(p.x+14,p.y+12));return;}
   if (kind < 0 || kind > FINDER_ICON_CLOCK)
     kind = FINDER_ICON_TEXT;
   for (int i = offsets[kind]; i < offsets[kind + 1]; i++) {

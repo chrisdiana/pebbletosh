@@ -10,7 +10,8 @@ typedef enum {
   FINDER_ICON_CONTROLS,
   FINDER_ICON_CODE,
   FINDER_ICON_CALENDAR,
-  FINDER_ICON_CLOCK
+  FINDER_ICON_CLOCK,
+  FINDER_ICON_TERMINAL
 } FinderIconKind;
 /* All pixels lie within an 18x18 box at origin. Uses caller stroke/fill colors.
  */

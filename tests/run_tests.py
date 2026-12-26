@@ -16,7 +16,7 @@ if not shutil.which(compiler) or not shutil.which('node'):
 src = ROOT / 'src/c'
 tests = ROOT / 'tests'
 units = {
- 'brand':[], 'toasters':[], 'render_plan':['render_plan.c'], 'paint_render':[], 'syntax_cache':['syntax.c','syntax_cache.c'], 'wallpaper':[], 'control_panel':[], 'alarms':['alarms.c'], 'calendar':['calendar.c'],
+ 'terminal':['terminal.c','text_fs.c','code_runtime.c','vendor/elk.c'], 'brand':[], 'toasters':[], 'render_plan':['render_plan.c'], 'paint_render':[], 'syntax_cache':['syntax.c','syntax_cache.c'], 'wallpaper':[], 'control_panel':[], 'alarms':['alarms.c'], 'calendar':['calendar.c'],
  'editor_themes':['editor_themes.c'], 'preferences':['preferences.c'],
  'runtime':['code_runtime.c','vendor/elk.c'], 'syntax':['syntax.c'],
  'text_edit':['text_edit.c'], 'world_time':['world_time.c'],
@@ -24,7 +24,7 @@ units = {
  'clock_extras':['alarms.c','world_time.c'],
  'text_fs':['text_fs.c'], 'file_transfer':['file_transfer.c','text_fs.c'],
 }
-ui = ['app','documents_ui_v2','edit_window_ui_v2','optimization_ui','saver_ui']
+ui = ['terminal_ui','app','documents_ui_v2','edit_window_ui_v2','optimization_ui','saver_ui']
 with tempfile.TemporaryDirectory(prefix='macintosh-tests-') as temporary:
     for name in list(units) + ui:
         executable = str(Path(temporary) / name)
@@ -32,7 +32,7 @@ with tempfile.TemporaryDirectory(prefix='macintosh-tests-') as temporary:
         if not args.no_sanitize:
             flags += ['-fsanitize=address,undefined','-fno-omit-frame-pointer','-g']
         includes = ['-I'+str(tests), '-I'+str(src)]
-        if name in ('text_fs','file_transfer'):
+        if name in ('text_fs','file_transfer','terminal'):
             includes.insert(0, '-I'+str(tests/'fs_pebble'))
         if name == 'preferences':
             flags += ['-DPREFS_TEST']

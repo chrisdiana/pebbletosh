@@ -1,3 +1,4 @@
+#include <string.h>
 #pragma once
 #include <assert.h>
 #include <stdbool.h>
@@ -9,6 +10,8 @@
 #define PBL_TOUCH 1
 #define APP_LOG(...) ((void)0)
 #define APP_LOG_LEVEL_DEBUG 0
+#define FONT_KEY_GOTHIC_18 "gothic18"
+#define FONT_KEY_GOTHIC_24 "gothic24"
 #define FONT_KEY_GOTHIC_14 "font"
 #define FONT_KEY_GOTHIC_24_BOLD "large"
 #define TRIG_MAX_ANGLE 65536
@@ -110,7 +113,7 @@ static inline int persist_delete(int k) {
   return 0;
 }
 static inline int persist_read_data(int k, void *p, int n) {
-  if (lengths[k] != n)
+  if (lengths[k] != n && !(k>=3500&&k<3509&&lengths[k]>=n))
     return -1;
   __builtin_memcpy(p, storage[k], n);
   return n;
@@ -230,7 +233,10 @@ static inline GSize graphics_text_layout_get_content_size(const char *s,
                                                             : 6;
     s++;
   }
-  return (GSize){w, 14};
+  int height=14;
+  if(f&&!strcmp((const char*)f,FONT_KEY_GOTHIC_18))height=18;
+  if(f&&!strcmp((const char*)f,FONT_KEY_GOTHIC_24))height=24;
+  return (GSize){(w*height+13)/14, height};
 }
 
 #define GColorFromRGB(r,g,b) (192|(((uint8_t)(r)>>6)<<4)|(((uint8_t)(g)>>6)<<2)|((uint8_t)(b)>>6))

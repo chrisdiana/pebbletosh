@@ -67,3 +67,5 @@ void js_begin(struct js *, const char *, size_t);
 jsval_t js_step(struct js *, bool *done);
 void js_setuserdata(struct js *, void *);
 void *js_getuserdata(struct js *);
+
+void js_repl_begin(struct js *, const char *, size_t);

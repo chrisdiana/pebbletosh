@@ -94,3 +94,5 @@ TFResult tf_write(TextFS *, const char *, uint32_t, const char *, size_t);
 TFResult tf_rename(TextFS *, const char *, const char *, uint32_t);
 TFResult tf_delete(TextFS *, const char *, uint32_t);
 const char *tf_result_str(TFResult);
+
+TFResult tf_relocate(TextFS *,uint32_t id,uint32_t parent,const char *name,uint32_t revision);

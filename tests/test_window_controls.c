@@ -8,6 +8,7 @@ static GRect frames[N];static GPoint mouse;static int text_view=2,finder_scroll,
 static GRect body(int app){GRect f=frames[app];return GRect(f.origin.x+4,f.origin.y+20,f.size.w-8,f.size.h-24);}
 static GRect note_area(void){GRect b=body(text_view);return GRect(b.origin.x+2,b.origin.y+20,b.size.w-4,b.size.h-22);}
 static int finder_count(void){return 30;}static int finder_visible(void){return 4;}
+static int note_height(void){return 14;}
 static int note_advance(char c){(void)c;return 6;}
 static int note_next_line(int index){int used=0,width=note_area().size.w;while(note[index]){if(note[index]=='\n')return index+1;if(used+6>width)return index;used+=6;index++;}return index;}
 

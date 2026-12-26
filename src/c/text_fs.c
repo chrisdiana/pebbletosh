@@ -906,3 +906,15 @@ TFResult tf_duplicate(TextFS *fs, uint32_t source, uint32_t parent,
   tf_stage_cancel(&stage);
   return r;
 }
+
+TFResult tf_relocate(TextFS*fs,uint32_t id,uint32_t parent,const char*name,uint32_t revision){
+ TextFile*f=tf_by_id(fs,id);if(!f)return TF_NOT_FOUND;
+ if(f->revision!=revision||revision==UINT32_MAX)return TF_CONFLICT;
+ if(!name_valid(name,f->kind))return TF_BAD_NAME;
+ if(!parent_valid(fs,parent))return TF_NOT_FOUND;
+ const TextFile*dup=sibling(fs,parent,name);if(dup&&dup!=f)return TF_EXISTS;
+ uint32_t at=parent;for(int n=0;at&&n<TF_MAX_FILES;n++){if(at==id)return TF_CONFLICT;const TextFile*p=tf_by_id_const(fs,at);if(!p)return TF_CORRUPT;at=p->parent;}if(at)return TF_CORRUPT;
+ TextFile old=*f;f->parent=parent;strcpy(f->name,name);char path[TF_PATH_MAX+1];
+ for(int i=0;i<TF_MAX_FILES;i++)if(fs->files[i].id&&tf_path(fs,fs->files[i].id,path)!=TF_OK){*f=old;return TF_BAD_NAME;}
+ f->revision++;return TF_OK;
+}
