@@ -6,7 +6,7 @@ Pebbletosh is a native Pebble Time 2 (`emery`) watchapp in Tools & Utilities. Ke
 
 ## Local checks and artifacts
 
-Run `python3 tests/run_tests.py`, then `pebble build`. Capture five selected actual, unframed 200×228 store views: `screenshots/emery_overview.gif`, `emery_system3.png`, `emery_paint.png`, `emery_terminal.png`, and `emery_fonts.png`. Also retain the Mac OS 9 desktop and source-editor captures for GitHub and the tour. The tour starts with the desktop, then Paint, the editor and Clock, using actual native captures. Capture only in the isolated release emulator, never by resetting a user's emulator or watch.
+Run `python3 tests/run_tests.py`, then `pebble build`. Capture five selected actual, unframed 200×228 store views: `screenshots/emery_overview.gif`, `emery_system3.png`, `emery_paint.png`, `emery_notepad.png`, and `emery_finder.png`. Also retain the Mac OS 9 desktop and source-editor captures for GitHub and the tour. The tour starts with the desktop, then Paint, the editor and Clock, using actual native captures. Capture only in the isolated release emulator, never by resetting a user's emulator or watch.
 
 Review the screens and artwork, then run `python3 tools/prepare_store.py`. It validates metadata/dimensions, sanitizes SDK home-directory paths in debug source-map metadata, copies the PBW, packages complete source and licensing, verifies that all runtime binary/resource entries remain unchanged, and creates `artifacts/Pebbletosh-2.6.1-store-kit.zip`. The final PBW includes corresponding source under `source/`; recipients can open the PBW as a ZIP to obtain it. See LICENSE and THIRD_PARTY_NOTICES.md.
 

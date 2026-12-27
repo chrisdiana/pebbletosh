@@ -5,7 +5,7 @@ import hashlib,json,shutil,subprocess,zipfile
 from PIL import Image
 from prepare_github import sanitize
 ROOT=Path(__file__).resolve().parents[1]
-SHOTS=['screenshots/emery_overview.gif','screenshots/emery_system3.png','screenshots/emery_paint.png','screenshots/emery_terminal.png','screenshots/emery_fonts.png']
+SHOTS=['screenshots/emery_overview.gif','screenshots/emery_system3.png','screenshots/emery_paint.png','screenshots/emery_notepad.png','screenshots/emery_finder.png']
 def digest(path):return hashlib.sha256(path.read_bytes()).hexdigest()
 def main():
  p=ROOT;meta=json.loads((p/'package.json').read_text());v=meta['version'];releases=p/'releases';releases.mkdir(exist_ok=True)

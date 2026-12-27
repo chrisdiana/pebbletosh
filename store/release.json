@@ -23,8 +23,8 @@
     "screenshots/emery_overview.gif",
     "screenshots/emery_system3.png",
     "screenshots/emery_paint.png",
-    "screenshots/emery_terminal.png",
-    "screenshots/emery_fonts.png"
+    "screenshots/emery_notepad.png",
+    "screenshots/emery_finder.png"
   ],
   "assets": {
     "screenshots/emery_overview.gif": {
@@ -50,22 +50,6 @@
       ],
       "bytes": 2883,
       "sha256": "278dc7d519df301dc15d6ed83c7bf51964f65f2c6f4ae030ed24c58c61d8e59d"
-    },
-    "screenshots/emery_terminal.png": {
-      "size": [
-        200,
-        228
-      ],
-      "bytes": 2834,
-      "sha256": "b0e77867cd76a389ab2787463a65f0505decef02e7087321b944151dd2612108"
-    },
-    "screenshots/emery_fonts.png": {
-      "size": [
-        200,
-        228
-      ],
-      "bytes": 2800,
-      "sha256": "96e2fcd23b92be99e7801b35c882d86d8821cdd909dae84bedc9326fa75a137b"
     },
     "screenshots/banner.png": {
       "size": [
@@ -98,6 +82,22 @@
       ],
       "bytes": 846,
       "sha256": "0259490fcf63d832d50abb9307125debc643975897873c61e28259df68645697"
+    },
+    "screenshots/emery_notepad.png": {
+      "size": [
+        200,
+        228
+      ],
+      "bytes": 2409,
+      "sha256": "77e6516a0ef9866d411fa8a2c900498e609b370de43c9e6bfd1bf1e2046c4c3a"
+    },
+    "screenshots/emery_finder.png": {
+      "size": [
+        200,
+        228
+      ],
+      "bytes": 2762,
+      "sha256": "1e7bfb9e5e4ac4dd0d137d20c42a4aae9d04e92ef6d8d6d0a72fb04c2496f91c"
     }
   },
   "checks": [
@@ -157,21 +157,21 @@
         ]
       },
       {
-        "path": "screenshots/emery_terminal.png",
-        "url": "https://appstore-api.repebble.com/api/assets/screenshots/2741e985674d4c54a4f19550/emery/listing-a276fe1b-b718-4b0a-a833-b6f481db6eea.png",
+        "path": "screenshots/emery_notepad.png",
+        "url": "https://appstore-api.repebble.com/api/assets/screenshots/2741e985674d4c54a4f19550/emery/listing-a519ba2a-68fb-4e5e-a179-51e1e5bfaaf6.png",
         "mean_absolute_rgb_error": [
-          0.006469298245614035,
-          0.01932017543859649,
-          0.030921052631578946
+          0.0014912280701754386,
+          0.012456140350877193,
+          0.0042982456140350876
         ]
       },
       {
-        "path": "screenshots/emery_fonts.png",
-        "url": "https://appstore-api.repebble.com/api/assets/screenshots/2741e985674d4c54a4f19550/emery/listing-f8f84301-c8f4-4c78-8539-e498b47937f9.png",
+        "path": "screenshots/emery_finder.png",
+        "url": "https://appstore-api.repebble.com/api/assets/screenshots/2741e985674d4c54a4f19550/emery/listing-14e94c84-00ee-4a62-b7ad-c4af4f17a91e.png",
         "mean_absolute_rgb_error": [
-          0.006557017543859649,
-          0.03905701754385965,
-          0.14671052631578949
+          0.0014912280701754386,
+          0.012456140350877193,
+          0.0042982456140350876
         ]
       },
       {
