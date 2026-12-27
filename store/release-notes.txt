@@ -1,7 +1,5 @@
-New offline Terminal with shared Finder files and folders, file commands, pipes, redirection, Tab completion and a stateful JavaScript REPL.
+Restored the classic menu icon in both desktop styles and the About window. The circle remains available as a saved Control Panel option.
 
-Code Editor and Terminal now offer Gothic and Fira Mono with three text sizes and independently saved font settings.
+In System 3, use Control Panel > Icon. In Mac OS 9, use Control Panels > Appearance > Menu icon.
 
-Refined the System 3 circle with continuous stripes and a closed outline. Terminal sits below Code Editor in the app menu; System Disk remains on the desktop.
-
-Existing documents, paintings, preferences and the screensaver remain compatible.
+Existing documents, paintings, fonts and sizes are preserved. Built-in welcome text and example scripts now load from app resources to retain working memory.

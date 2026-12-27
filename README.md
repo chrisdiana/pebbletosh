@@ -2,9 +2,9 @@
 
 ![Pebbletosh: a classic desktop on your wrist](screenshots/banner.png)
 
-[Get Pebbletosh on the Pebble Store](https://apps.repebble.com/2741e985674d4c54a4f19550) · Release **2.6.0** for Pebble Time 2. The app download includes the complete source archive under `source/`.
-Version **2.6.0**. A standalone System 3 / Mac OS 9 inspired desktop for Pebble Time 2 (`emery`, 200 × 228), written in native C. Documents and JavaScript work offline without a ROM or original Macintosh software. The app was previously named Macintosh; the existing UUID, saved documents and backup-format identifier remain compatible.
-Version 2.6.0 adds an offline Terminal with file commands, Tab completion and a JavaScript REPL; independent font and text-size controls for Terminal and Code Editor; and a cleaner System 3 circle. Existing documents, paintings and preferences remain compatible.
+[Get Pebbletosh on the Pebble Store](https://apps.repebble.com/2741e985674d4c54a4f19550) · Release **2.6.1** for Pebble Time 2. The app download includes the complete source archive under `source/`.
+Version **2.6.1**. A standalone System 3 / Mac OS 9 inspired desktop for Pebble Time 2 (`emery`, 200 × 228), written in native C. Documents and JavaScript work offline without a ROM or original Macintosh software. The app was previously named Macintosh; the existing UUID, saved documents and backup-format identifier remain compatible.
+Version 2.6.1 restores the Apple menu/About icon and keeps the circle as a saved Control Panel option. Existing files, fonts and sizes remain compatible; built-in sample text is resource-backed to preserve working memory.
 
 ## Controls
 
@@ -76,7 +76,7 @@ JSON backup **version 2** preserves typed full paths, folders, text, base64 pain
 
 Documents use two checksummed catalog snapshots and four payload slots per node, preserving durable snapshots while edits/uploads are staged. The reserved document budget is approximately **200 KB**, below the firmware's **1 MB** allowance. Save failures retain current text/painting and leave a valid durable snapshot available; unreadable stores are protected from automatic recreation.
 
-Legacy application saves **v1–v8** and the old flat text store migrate without erasing source banks. The old painting imports once as `Painting.paint`, including its Trash state. Preferences now use format **v13**, retaining older font choices and original text sizes on migration. Documents/preferences save after idle, on close and at exit; retry failed saves before exiting.
+Legacy application saves **v1–v8** and the old flat text store migrate without erasing source banks. The old painting imports once as `Painting.paint`, including its Trash state. Preferences now use format **v14**, retaining older font choices and original text sizes on migration. Documents/preferences save after idle, on close and at exit; retry failed saves before exiting.
 
 Release captures use a separate fresh emulator persistence profile. Keep development profiles and device files outside source archives.
 
@@ -131,7 +131,7 @@ Pebbletosh is released under [GNU AGPL version 3](LICENSE). Corresponding editab
 
 ## GitHub releases
 
-[GitHub releases](https://github.com/chrisdiana/pebbletosh/releases) include an installable PBW, complete corresponding source, checksums, a store banner and a square social image. The store and GitHub PBWs use portable debug source-map metadata and match byte for byte. See [release audit](docs/RELEASE_AUDIT.md) and [GitHub artifact record](releases/github-2.6.0.json). Build output, emulator profiles, phone/watch data and local diagnostics stay outside Git history.
+[GitHub releases](https://github.com/chrisdiana/pebbletosh/releases) include an installable PBW, complete corresponding source, checksums, a store banner and a square social image. The store and GitHub PBWs use portable debug source-map metadata and match byte for byte. See [release audit](docs/RELEASE_AUDIT.md) and [GitHub artifact record](releases/github-2.6.1.json). Build output, emulator profiles, phone/watch data and local diagnostics stay outside Git history.
 
 The [square social image](screenshots/banner-social-square.png) is 1254 × 1254. The [store banner](screenshots/banner.png) is 720 × 320.
 
@@ -141,9 +141,9 @@ The [native store tour](screenshots/emery_overview.gif) starts on the desktop, t
 
 In either desktop style, choose **Screensaver** from the desktop menu, directly above **Exit**. Original pixel-art winged toasters with rounded chrome bodies, feathered wings and dithering drift alongside toast across a black screen. Any touch or button dismisses it; the dismissing contact is consumed. Animation runs only while visible and stops for focus loss, alarms or exit. It has no idle trigger or audio. This is an After Dark inspired homage, not a built-in System 3 feature; no original sprites are bundled.
 
-## Full-circle branding
+## Menu marks and branding
 
-Pebbletosh uses an original full-circle mark: continuous horizontal stripes that become denser toward the bottom in System 3, or six horizontal green, yellow, coral, red, purple and blue bands in Mac OS 9. The circle mark appears in the desktop menu, centered About dialog and store icons. The watch app list uses the original monochrome classic-computer launcher icon. The menu uses a 12-pixel circle centered in the 18-pixel bar; About retains its 16-pixel circle. Coral uses the nearest supported watch color, RGB (255, 170, 170). The application UUID and saved data remain unchanged.
+The optional Pebbletosh circle uses continuous horizontal stripes that become denser toward the bottom in System 3, or six horizontal green, yellow, coral, red, purple and blue bands in Mac OS 9. The menu and About dialog default to the restored Apple pixel icon; Circle is selectable in Control Panel. Store branding retains the circle option. The watch app list uses the original monochrome classic-computer launcher icon. The menu uses a 12-pixel circle centered in the 18-pixel bar; About retains its 16-pixel circle. Coral uses the nearest supported watch color, RGB (255, 170, 170). The application UUID and saved data remain unchanged.
 
 
 ## Terminal
@@ -166,6 +166,12 @@ REPL source uses private scratch persistence keys 3500–3507, beyond document c
 
 Native build now requires Clang (tested with 17) alongside the Pebble SDK's ARM libraries/linker. `pebble build` selects Clang with `-Oz`, frame-pointer omission, ARM EABI short enums, and the SDK's normal position-independent ABI. `tools/no_unwind.ld` discards unused EHABI records; explicit bounded `setjmp`/`longjmp` remains intact. `PEBBLETOSH_CC=gcc pebble build` is available for comparison but currently exceeds the 128 KiB target. Run `python3 tools/build_terminal_messages.py` after editing the indexed resource strings. Repeated machine outlining is disabled: Clang 17 generated a nested helper call without preserving its return address, exposed by native Appearance-panel testing. Full host tests remain compiler-independent.
 
-The 2.6.0 build occupies 129,029 bytes of the 128 KiB application RAM budget, leaving 2,043 bytes of linker heap capacity. Its native build bundle is 164,771 bytes before the release packager embeds the complete corresponding source. The build was installed successfully on the watch and approved for release. The separate phone import/export and alarm acceptance checks above remain outstanding.
+The 2.6.1 build occupies 129,053 bytes of the 128 KiB application RAM budget, leaving 2,019 bytes of linker heap capacity. Its native build bundle is 165,719 bytes before source packaging. Both icon choices, persistence and resource-loaded examples were verified in a fresh native emulator; the preceding 2.6.0 font-size build was also installed on the watch. The separate phone import/export and alarm acceptance checks above remain outstanding.
 
 The original Terminal scope and acceptance criteria are in [the plan](docs/TERMINAL_PLAN.md). The release includes corresponding source and uses matching store/GitHub bundles.
+
+## Menu icon choice
+
+The app restores the original Apple pixel icon in the menu and About window. The circle stays available: in System 3 use **Control Panel → Icon**; in Mac OS 9 use **Control Panels → Appearance → Menu icon**. The choice applies to both desktop styles and survives relaunch. Earlier preferences default to the restored icon while retaining documents, fonts and sizes. The choice uses preference format v14; earlier preferences retain their fonts and sizes.
+
+To retain working memory, unchanged built-in welcome text and the Hello/Bounce examples are loaded from raw app resources when needed. Existing user files are preserved.

@@ -3,6 +3,7 @@
 #include <assert.h>
 #include <string.h>
 #define THEME_MACOS9 1
+static int circle_mark=1;
 static int theme,current,raster[16][16];
 static void color(GContext*c,GColor v){(void)c;current=v;}
 static void pixel(GContext*c,GPoint p){(void)c;assert(p.x>=0&&p.x<16&&p.y>=0&&p.y<16);raster[p.y][p.x]=current;}
@@ -52,5 +53,25 @@ int main(void){
   }
   assert(raster[0][0]==-1&&raster[size/2][0]>=0&&raster[size/2][size-1]>=0);
  }
- puts("Brand rendering passed.");
+ circle_mark=0;
+ static const char*original[]={
+ "        XX    ","       XXX    ","       XX     ","   XXX  XXX   ",
+ "  XXXXXXXXXX  "," XXXXXXXXXXXX "," XXXXXXXXXXX  ","XXXXXXXXXX    ",
+ "XXXXXXXXXX    ","XXXXXXXXXXX   ","XXXXXXXXXXXXX "," XXXXXXXXXXXX ",
+ " XXXXXXXXXXX  ","  XXXXXXXXX   ","   XXXX XXX   ","    XX   XX   "};
+ for(int size=12;size<=16;size+=4)for(theme=0;theme<2;theme++){
+  memset(raster,-1,sizeof raster);draw_brand_sized(NULL,0,0,size);
+  int ink=0;for(int y=0;y<size;y++)for(int x=0;x<size;x++){
+   int sy=y*15/(size-1),sx=x*15/(size-1);
+   bool expected=sx>0&&sx<15&&original[sy][sx-1]=='X';
+   assert((raster[y][x]>=0)==expected);
+   if(expected){ink++;if(!theme)assert(raster[y][x]==GColorBlack);}
+  }
+  assert(ink>size*size/3);
+  if(theme){int bands[]={GColorGreen,GColorYellow,GColorOrange,GColorRed,GColorPurple,GColorCobaltBlue};
+   for(int b=0;b<6;b++){int pixels=0;for(int y=0;y<size;y++)for(int x=0;x<size;x++)pixels+=raster[y][x]==bands[b];assert(pixels>0);}
+  }
+ }
+
+ puts("Both icon choices, original Apple raster, unchanged circle and color bands passed.");
 }

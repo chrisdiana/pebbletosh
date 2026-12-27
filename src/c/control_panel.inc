@@ -10,8 +10,8 @@ static const char *cp_title(void) {
                                 : "Control Panels";
 }
 static int cp_count(void) {
-  return theme == THEME_SYSTEM3 ? 6
-         : cp_page == 1         ? 5
+  return theme == THEME_SYSTEM3 ? 7
+         : cp_page == 1         ? 6
          : cp_page == 2         ? 4
          : cp_page == 3         ? 2
                                 : 3;
@@ -19,12 +19,12 @@ static int cp_count(void) {
 static GRect cp_rect(int index) {
   GRect b = body(4);
   if (theme == THEME_SYSTEM3)
-    return GRect(b.origin.x, b.origin.y + index * 25, b.size.w, 22);
+    return GRect(b.origin.x, b.origin.y + index * (b.size.h/7), b.size.w, b.size.h/7-2);
   if (!cp_page)
     return GRect(b.origin.x, b.origin.y + index * 48, b.size.w, 44);
   if (!index)
     return GRect(b.origin.x, b.origin.y, 48, 20);
-  return GRect(b.origin.x, b.origin.y + 26 + (index - 1) * 27, b.size.w, 24);
+  return GRect(b.origin.x, b.origin.y + 26 + (index - 1) * (cp_page==1?25:27), b.size.w, 24);
 }
 static GPoint cp_target(int index) {
   return center(cp_rect(clamp(index, 0, cp_count() - 1)));
@@ -76,6 +76,9 @@ static bool cp_click(GPoint point) {
     case 5:
       haptic = !haptic;
       break;
+    case 6:
+      circle_mark ^= 1;
+      break;
     }
     dirty();
     return true;
@@ -94,7 +97,8 @@ static bool cp_click(GPoint point) {
       cp_switch_os();
       return true;
     }
-    mac_wallpaper = (uint8_t)(hit - 2);
+    if(hit==5)circle_mark^=1;
+    else mac_wallpaper = (uint8_t)(hit - 2);
   } else if (cp_page == 2) {
     if (hit == 1)
       speed = speed % 3 + 1;
@@ -152,7 +156,7 @@ static void cp_mono_radio(GContext *c, int x, int y, bool selected) {
 }
 static void cp_mono_row(GContext *c, int index) {
   static const char *labels[] = {"System", "Time",   "Pattern",
-                                 "Speed",  "Double", "Haptics"};
+                                 "Speed",  "Double", "Haptics", "Icon"};
   GRect r = cp_rect(index);
   int x = r.origin.x, y = r.origin.y, w = r.size.w;
   button(c, r, "", false);
@@ -191,6 +195,8 @@ static void cp_mono_row(GContext *c, int index) {
                                            : 600));
       text(c, values[i], GRect(x + left + 5, y + 1, 22, 20));
     }
+  } else if(index==6){
+    text(c,circle_mark?"Circle":"Apple",GRect(x+66,y+1,80,20));
   } else {
     graphics_draw_rect(c, GRect(x + w - 22, y + 6, 11, 11));
     if (haptic) {
@@ -204,7 +210,7 @@ static void cp_mono_row(GContext *c, int index) {
 static void cp_draw(GContext *c) {
   char label[48];
   if (theme == THEME_SYSTEM3) {
-    for (int i = 0; i < 6; i++)
+    for (int i = 0; i < 7; i++)
       cp_mono_row(c, i);
     return;
   }
@@ -227,6 +233,7 @@ static void cp_draw(GContext *c) {
                                        "Blue / purple"};
     for (int i = 0; i < 3; i++)
       button(c, cp_rect(i + 2), wallpapers[i], mac_wallpaper == i);
+    button(c,cp_rect(5),circle_mark?"Menu icon: Circle":"Menu icon: Apple",false);
   } else if (cp_page == 2) {
     snprintf(label, sizeof(label), "Pointer speed: %dx", speed);
     button(c, cp_rect(1), label, false);

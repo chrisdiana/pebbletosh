@@ -1,6 +1,6 @@
 {
   "name": "pebbletosh",
-  "version": "2.6.0",
+  "version": "2.6.1",
   "author": "Chris",
   "private": true,
   "dependencies": {},
@@ -49,6 +49,21 @@
           "name": "TERMINAL_MONO_18",
           "file": "fonts/FiraMono-Regular.ttf",
           "characterRegex": "[ -~]"
+        },
+        {
+          "type": "raw",
+          "name": "DEMO_BOUNCE",
+          "file": "data/demo-bounce.js"
+        },
+        {
+          "type": "raw",
+          "name": "DEMO_HELLO",
+          "file": "data/demo-hello.js"
+        },
+        {
+          "type": "raw",
+          "name": "WELCOME_TEXT",
+          "file": "data/welcome.txt"
         }
       ]
     },

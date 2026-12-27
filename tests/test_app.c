@@ -331,11 +331,11 @@ int main(void) {
   back(NULL, NULL);
   assert(cp_page == 0 && top() == 4);
   theme = THEME_SYSTEM3;
-  focus = 5;
+  focus = 6;
   button_step(BUTTON_ID_DOWN);
   assert(focus == 0);
   button_step(BUTTON_ID_UP);
-  assert(focus == 5);
+  assert(focus == 6);
   raise_app(5);
   editor_dark = 6;
   editor_mono = false;

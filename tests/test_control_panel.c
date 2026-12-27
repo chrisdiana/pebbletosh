@@ -5,7 +5,7 @@
 enum { THEME_SYSTEM3, THEME_MACOS9 };
 static int theme, speed = 1, pattern, double_ms = 400, theme_scroll;
 static bool haptic, time12, theme_chooser;
-static uint8_t mac_wallpaper;
+static uint8_t mac_wallpaper,circle_mark;
 static int saves, redraws, buttons, labels;
 static GRect mono_text[20];
 static int mono_text_count;
@@ -56,7 +56,7 @@ static void draw_and_check(void) {
   cp_draw(&c);
   assert(buttons == cp_count());
   if (theme == THEME_SYSTEM3) {
-    assert(mono_text_count == 13);
+    assert(mono_text_count == 15);
     for (int i = 0; i < mono_text_count; i++)
       for (int j = 0; j < i; j++) {
         GRect a = mono_text[i], b = mono_text[j];
@@ -79,7 +79,7 @@ static void draw_and_check(void) {
 static void hit(int index) { assert(cp_click(cp_target(index))); }
 int main(void) {
   cp_reset();
-  assert(cp_count() == 6 && !strcmp(cp_title(), "Control Panel"));
+  assert(cp_count() == 7 && !strcmp(cp_title(), "Control Panel"));
   draw_and_check();
   int initial = saves;
   assert(!cp_click(GPoint(0, 0)) && saves == initial);
@@ -102,6 +102,7 @@ int main(void) {
   assert(double_ms == 400);
   hit(5);
   assert(haptic);
+  hit(6);assert(circle_mark);hit(6);assert(!circle_mark);
   assert(!cp_back());
   theme_chooser = true;
   theme_scroll = 7;
@@ -113,7 +114,7 @@ int main(void) {
   assert(labels == 3);
   initial = saves;
   hit(0);
-  assert(cp_page == 1 && cp_count() == 5 && !strcmp(cp_title(), "Appearance") &&
+  assert(cp_page == 1 && cp_count() == 6 && !strcmp(cp_title(), "Appearance") &&
          saves == initial);
   draw_and_check();
   for (int i = 0; i < 3; i++) {
@@ -121,6 +122,7 @@ int main(void) {
     assert(mac_wallpaper == i);
     draw_and_check();
   }
+  hit(5);assert(circle_mark);hit(5);assert(!circle_mark);
   hit(0);
   assert(cp_page == 0);
   hit(1);
@@ -148,7 +150,7 @@ int main(void) {
          !theme_scroll && mac_wallpaper == 2 && time12);
   draw_and_check();
   assert(cp_target(-1).y == cp_target(0).y &&
-         cp_target(999).y == cp_target(5).y);
+         cp_target(999).y == cp_target(6).y);
   assert(redraws > 0 && saves > 0);
   puts("Distinct native control panels: page actions, preference cycles, OS "
        "reset and minimum-size hit bounds passed.");

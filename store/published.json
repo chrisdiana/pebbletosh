@@ -1,17 +1,17 @@
 {
   "app_id": "2741e985674d4c54a4f19550",
   "listing_url": "https://apps.repebble.com/2741e985674d4c54a4f19550",
-  "version": "2.6.0",
-  "published_at": "2026-12-26T05:42:13.344",
+  "version": "2.6.1",
+  "published_at": "2026-12-27T13:16:05.974",
   "visibility": "listed",
-  "download_url": "https://appstore-api.repebble.com/api/assets/pbw/2741e985674d4c54a4f19550/2.6.0/fab6c83c-2f3b-4703-9b0b-6cb0687cbbe0.pbw",
-  "download_sha256": "2652a9add54ada996c8bad372af15c725e54c7fb6f245773f6b69e923703719c",
+  "download_url": "https://appstore-api.repebble.com/api/assets/pbw/2741e985674d4c54a4f19550/2.6.1/03e30456-51d3-4df7-8152-45584617927d.pbw",
+  "download_sha256": "bd1eae19660bd657d543f1d0510b5a636e7b7d926d8061f6f62a3aee8c6fd2e7",
   "download_matches_release": true,
   "source_in_download_verified": true,
   "verified_assets": [
     {
       "path": "screenshots/emery_overview.gif",
-      "url": "https://appstore-api.repebble.com/api/assets/screenshots/2741e985674d4c54a4f19550/emery/35776223-0eba-4682-b277-e09823f877b0.gif",
+      "url": "https://appstore-api.repebble.com/api/assets/screenshots/2741e985674d4c54a4f19550/emery/listing-b73f3453-f7be-4328-91c2-833b10643181.gif",
       "mean_absolute_rgb_error": [
         0.0,
         0.0,
@@ -20,7 +20,7 @@
     },
     {
       "path": "screenshots/emery_system3.png",
-      "url": "https://appstore-api.repebble.com/api/assets/screenshots/2741e985674d4c54a4f19550/emery/91266930-4ff3-4e1a-a8e4-1535498bc212.png",
+      "url": "https://appstore-api.repebble.com/api/assets/screenshots/2741e985674d4c54a4f19550/emery/listing-185a101b-8ae0-4a8f-a95b-b94f456b25d7.png",
       "mean_absolute_rgb_error": [
         0.0,
         0.0,
@@ -29,34 +29,34 @@
     },
     {
       "path": "screenshots/emery_paint.png",
-      "url": "https://appstore-api.repebble.com/api/assets/screenshots/2741e985674d4c54a4f19550/emery/18f2c674-1a32-475d-9519-67ff762ab208.png",
+      "url": "https://appstore-api.repebble.com/api/assets/screenshots/2741e985674d4c54a4f19550/emery/listing-bd4e4537-6015-46ee-9c14-07aa495a33db.png",
       "mean_absolute_rgb_error": [
-        0.05317982456140351,
-        0.18618421052631579,
-        0.07712719298245614
+        0.05405701754385965,
+        0.19671052631578947,
+        0.0806359649122807
       ]
     },
     {
       "path": "screenshots/emery_terminal.png",
-      "url": "https://appstore-api.repebble.com/api/assets/screenshots/2741e985674d4c54a4f19550/emery/1c412d0a-b683-4669-bbc8-47f8427bc44c.png",
+      "url": "https://appstore-api.repebble.com/api/assets/screenshots/2741e985674d4c54a4f19550/emery/listing-a276fe1b-b718-4b0a-a833-b6f481db6eea.png",
       "mean_absolute_rgb_error": [
-        0.004210526315789474,
-        0.0061842105263157894,
-        0.02530701754385965
+        0.006469298245614035,
+        0.01932017543859649,
+        0.030921052631578946
       ]
     },
     {
       "path": "screenshots/emery_fonts.png",
-      "url": "https://appstore-api.repebble.com/api/assets/screenshots/2741e985674d4c54a4f19550/emery/71878927-ce52-4601-9459-e74b02a428ec.png",
+      "url": "https://appstore-api.repebble.com/api/assets/screenshots/2741e985674d4c54a4f19550/emery/listing-f8f84301-c8f4-4c78-8539-e498b47937f9.png",
       "mean_absolute_rgb_error": [
-        0.01368421052631579,
-        0.017982456140350878,
-        0.10592105263157894
+        0.006557017543859649,
+        0.03905701754385965,
+        0.14671052631578949
       ]
     },
     {
       "path": "screenshots/banner.png",
-      "url": "https://appstore-api.repebble.com/api/assets/banners/2741e985674d4c54a4f19550/emery/59a47548-fd62-4fb8-9df7-f7ab36f72fc5.png",
+      "url": "https://appstore-api.repebble.com/api/assets/banners/2741e985674d4c54a4f19550/emery/c01efc1d-27e7-40f6-a20a-8e4222978144.png",
       "mean_absolute_rgb_error": [
         0.7081206597222223,
         0.670234375,
@@ -65,7 +65,7 @@
     },
     {
       "path": "resources/store/icon_80x80.png",
-      "url": "https://appstore-api.repebble.com/api/assets/icons/2741e985674d4c54a4f19550/small/47374a23-9def-491c-89aa-3175aa851858.png",
+      "url": "https://appstore-api.repebble.com/api/assets/icons/2741e985674d4c54a4f19550/small/1176a5f2-b453-426d-88ef-5e5d0985f8cd.png",
       "mean_absolute_rgb_error": [
         0.0,
         0.0,
@@ -74,7 +74,7 @@
     },
     {
       "path": "resources/store/icon_144x144.png",
-      "url": "https://appstore-api.repebble.com/api/assets/icons/2741e985674d4c54a4f19550/large/f5e55575-792c-41cf-86b0-c0a2ab0d89a3.png",
+      "url": "https://appstore-api.repebble.com/api/assets/icons/2741e985674d4c54a4f19550/large/95e8a3c0-d650-4c17-91cf-1cea91cd420b.png",
       "mean_absolute_rgb_error": [
         0.0,
         0.0,
@@ -84,7 +84,7 @@
   ],
   "tour": {
     "path": "screenshots/emery_overview.gif",
-    "url": "https://appstore-api.repebble.com/api/assets/screenshots/2741e985674d4c54a4f19550/emery/35776223-0eba-4682-b277-e09823f877b0.gif",
+    "url": "https://appstore-api.repebble.com/api/assets/screenshots/2741e985674d4c54a4f19550/emery/listing-b73f3453-f7be-4328-91c2-833b10643181.gif",
     "order": [
       "desktop",
       "paint",
@@ -101,7 +101,7 @@
       200,
       228
     ],
-    "sha256": "f62367322274efec23c5ca561ba5474733d7dbe39cc13dc31ab7b02dfa181a3b",
+    "sha256": "3b61f16ecb856998a1b1ff633b4dbdefa7f98424efb8af002ef7597d06ef82f7",
     "first_frame_verified": "desktop",
     "published_bytes_match": true
   }

@@ -1,0 +1,4 @@
+Welcome to Pebbletosh
+Swipe to move. Tap to click.
+Hold then move to drag.
+Double-click opens icons.

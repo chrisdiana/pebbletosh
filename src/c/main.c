@@ -45,6 +45,7 @@ static int theme_scroll;
 static uint8_t editor_mono;
 static uint8_t editor_typeface, terminal_typeface = 1;
 static uint8_t editor_size, terminal_size;
+static uint8_t circle_mark;
 static uint8_t editor_dark; /* palette index, preserving legacy 0/1 */
 static bool code_output_view;
 static CodeRuntime code_runtime;
@@ -69,17 +70,22 @@ static char filename[TF_NAME_MAX + 1];
 static int filename_caret;
 static void editor_stop(void);
 static bool flush_document(void);
-static const char graphics_demo[] =
-  "// Run this offline bouncing ball, then Stop.\n"
-  "let x = 20; let y = 30; let dx = 2; let dy = 1;\n"
-  "let frame = function() {\n"
-  "  gfx.clear(); gfx.circle(x, y, 7, 5);\n"
-  "  x += dx; y += dy;\n"
-  "  if (x > 120) dx = 0 - dx;\n"
-  "  if (x < 8) dx = 0 - dx;\n"
-  "  if (y > 86) dy = 0 - dy;\n"
-  "  if (y < 8) dy = 0 - dy;\n"
-  "};\ngfx.start();\n";
+/* Built-in text lives in resources to preserve the watch's working RAM. */
+static size_t load_builtin(unsigned which,char *out,size_t cap){
+#if defined(PBL_SDK_3)
+ static const uint32_t ids[]={RESOURCE_ID_DEMO_BOUNCE,RESOURCE_ID_DEMO_HELLO,RESOURCE_ID_WELCOME_TEXT};
+ return resource_load_byte_range(resource_get_handle(ids[which]),0,(uint8_t*)out,cap);
+#else
+ static const char *paths[]={"resources/data/demo-bounce.js","resources/data/demo-hello.js","resources/data/welcome.txt"};
+ FILE *f=fopen(paths[which],"rb");if(!f)return 0;
+ size_t n=fread(out,1,cap,f);fclose(f);return n;
+#endif
+}
+static TFResult create_builtin(bool graphics,uint32_t *id){
+ char source[512];size_t n=load_builtin(graphics?0:1,source,sizeof source);
+ if(!n||n>=sizeof source)return TF_IO;
+ return tf_create(&documents,graphics?"Bounce.js":"Hello.js",source,n,id);
+}
 static void documents_init(void);
 
 static int caret, scroll;
@@ -306,12 +312,9 @@ static void documents_init(void) {
   if (result == TF_NOT_FOUND) {
     uint32_t first = 0;
     tf_create(&documents, "Note Pad.txt", note, strlen(note), &first);
-    static const char demo[] =
-        "let total = 0;\nfor (let i = 1; i <= 5; i++) {\n  total += "
-        "i;\n}\nconsole.log('Total:', total);\n";
     uint32_t demo_id;
-    tf_create(&documents, "Hello.js", demo, sizeof(demo) - 1, &demo_id);
-    tf_create(&documents, "Bounce.js", graphics_demo, sizeof(graphics_demo) - 1, &demo_id);
+    create_builtin(false,&demo_id);
+    create_builtin(true,&demo_id);
     documents_ready = true;
     documents_dirty = true;
     active_file_id = first;
@@ -345,7 +348,7 @@ static void save_now(void *unused) {
  if(documents_initialized&&!documents_ready)return;
  if(!flush_document()||!flush_paint())return;
  preferences.speed=speed;preferences.pattern=pattern;preferences.haptic=haptic;preferences.trash=trash;
- preferences.mac_wallpaper=mac_wallpaper;preferences.time12=time12;preferences.theme=theme;preferences.ink=ink;preferences.brush=brush_size;preferences.editor_dark=editor_dark;preferences.editor_mono=editor_mono;preferences.editor_font=editor_typeface;preferences.terminal_font=terminal_typeface;preferences.editor_size=editor_size;preferences.terminal_size=terminal_size;preferences.double_ms=double_ms;preferences.active_paint_id=active_paint_id;
+ preferences.mac_wallpaper=mac_wallpaper;preferences.time12=time12;preferences.theme=theme;preferences.ink=ink;preferences.brush=brush_size;preferences.editor_dark=editor_dark;preferences.editor_mono=editor_mono;preferences.editor_font=editor_typeface;preferences.terminal_font=terminal_typeface;preferences.editor_size=editor_size;preferences.terminal_size=terminal_size;preferences.circle_mark=circle_mark;preferences.double_ms=double_ms;preferences.active_paint_id=active_paint_id;
  if(!prefs_save(&preferences)){snprintf(message,sizeof(message),"Settings save failed.\nRetry Save; documents remain protected.");redraw();}
 }
 static void save_callback(void *unused) {
@@ -990,7 +993,7 @@ static void open_graphics_example(void) {
   TFResult result = tf_read(&documents, "Bounce.js", &existing);
   if (result == TF_OK) id = existing->id;
   else if (result == TF_NOT_FOUND) {
-    result = tf_create(&documents, "Bounce.js", graphics_demo, sizeof(graphics_demo) - 1, &id);
+    result = create_builtin(true,&id);
     if (result != TF_OK) { file_error(result); return; }
     documents_dirty = true;
     if (!flush_document()) return;
@@ -2572,8 +2575,8 @@ static void init(void) {
   if(prefs_load(&preferences,note,paint)) {
     speed=preferences.speed;pattern=preferences.pattern;haptic=preferences.haptic;trash=preferences.trash;
     theme=preferences.theme==THEME_MACOS9?THEME_MACOS9:THEME_SYSTEM3;ink=preferences.ink;brush_size=preferences.brush;
-    mac_wallpaper=preferences.mac_wallpaper;time12=preferences.time12;editor_dark=preferences.editor_dark;editor_mono=preferences.editor_mono;editor_typeface=preferences.editor_font;terminal_typeface=preferences.terminal_font;editor_size=preferences.editor_size;terminal_size=preferences.terminal_size;double_ms=preferences.double_ms;active_paint_id=preferences.active_paint_id;
-  } else snprintf(message,sizeof(message),"Welcome to Pebbletosh\nSwipe to move. Tap to click.\nHold then move to drag.\nDouble-click opens icons.");
+    mac_wallpaper=preferences.mac_wallpaper;time12=preferences.time12;editor_dark=preferences.editor_dark;editor_mono=preferences.editor_mono;editor_typeface=preferences.editor_font;terminal_typeface=preferences.terminal_font;editor_size=preferences.editor_size;terminal_size=preferences.terminal_size;circle_mark=preferences.circle_mark;double_ms=preferences.double_ms;active_paint_id=preferences.active_paint_id;
+  } else {size_t n=load_builtin(2,message,sizeof message-1);message[n]=0;}
   documents_init();
   caret = strlen(note);
   for (int i = 0; i < N; i++)

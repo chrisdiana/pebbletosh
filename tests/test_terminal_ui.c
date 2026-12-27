@@ -70,7 +70,16 @@ static void font_size_tests(void){
  puts("All sizes in both dialogs: touch controls, line/caret/hit metrics, pager/input, small windows, Undo and persistence passed.");
 }
 
+static void logo_option_ui_tests(void){
+ reset_terminal();theme=THEME_MACOS9;raise_app(4);cp_click(cp_target(0));
+ fixture_touch(cp_target(5));assert(circle_mark);save_now(NULL);
+ fixture_reset(false);assert(circle_mark&&editor_typeface==0&&terminal_typeface==1);
+ theme=THEME_SYSTEM3;raise_app(4);fixture_touch(cp_target(6));assert(!circle_mark);save_now(NULL);
+ fixture_reset(false);assert(!circle_mark);
+ puts("Both native control panels retain the fallback icon across restart.");
+}
 int main(void){
+ logo_option_ui_tests();
  font_choice_tests();
  font_size_tests();
  for(int style=0;style<2;style++){
