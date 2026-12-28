@@ -20,7 +20,7 @@ The app source, metadata, exact PBW and full source archive are local even when 
 
 ## Known release limits
 
-The app is a native recreation, not a Macintosh emulator. JavaScript is a bounded embedded subset; Python and original Macintosh applications are unsupported. Native phone Settings import/export and physical-watch alarm/snooze acceptance still require physical-device checks. These are documented without claiming they passed. Calendar has no event storage. Existing filesystem and runtime limits are described in README.md.
+The app is a native recreation, not a Macintosh emulator. JavaScript is a bounded embedded subset; Python and original Macintosh applications are unsupported. Native phone Settings import/export and physical-watch alarm/snooze acceptance still require physical-device checks. These are documented without claiming they passed. Calendar has no event storage. Filesystem and runtime limits are described in [the user guide](docs/USER_GUIDE.md), [JavaScript guide](docs/JAVASCRIPT.md), and [Terminal reference](docs/TERMINAL.md).
 
 References: [Preparing a Submission](https://developer.repebble.com/guides/appstore-publishing/preparing-a-submission/) and [Publishing an App](https://developer.repebble.com/guides/appstore-publishing/publishing-an-app/).
 
